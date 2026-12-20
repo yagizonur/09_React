@@ -1,5 +1,5 @@
 /**
- * PROJE 4 — Props
+ * PROJE 3 — Props
  *
  * ═══════════════════════════════════════════════════════════════════
  *  PROBLEM
@@ -102,7 +102,7 @@ function App(){
               </div>
       </section>
 
-      <p className="sonraki">Sonraki proje: 04 - state</p>
+      <p className="sonraki">Sonraki proje: 04_state</p>
     </div>
   );
 }

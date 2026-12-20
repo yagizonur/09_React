@@ -66,7 +66,7 @@ function App() {
   return (
     <div className="sayfa">
       <header className="sayfa-basligi">
-        <small>Proje 7</small>
+        <small>Proje 8</small>
         <h1>useEffect ve API</h1>
         <p>Sayfa açılınca internetten veri çekmek.</p>
       </header>
@@ -86,7 +86,7 @@ function App() {
         <div><KullaniciYazilari /></div>
       </section>
 
-      <p className="sonraki">Sonraki proje: 09_bitirme_projesi</p>
+      <p className="sonraki">Sonraki proje: 09_useref_usememo_custom_hook</p>
     </div>
   );
 }

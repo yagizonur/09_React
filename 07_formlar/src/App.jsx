@@ -54,7 +54,7 @@ function App() {
   return (
     <div className="sayfa">
       <header className="sayfa-basligi">
-        <small>Proje 6</small>
+        <small>Proje 7</small>
         <h1>Formlar</h1>
         <p>Form alanlarını state ile yönetmek ve formu göndermek.</p>
       </header>
@@ -74,7 +74,7 @@ function App() {
         <div><UrunEkle /></div>
       </section>
 
-      <p className="sonraki">Sonraki proje: 07-useeffect-ve-api</p>
+      <p className="sonraki">Sonraki proje: 08_useeffect_ve_api</p>
     </div>
   );
 }

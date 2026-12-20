@@ -59,7 +59,7 @@ function App() {
   return (
     <div className="sayfa">
       <header className="sayfa-basligi">
-        <small>Proje 3</small>
+        <small>Proje 4</small>
         <h1>State (useState)</h1>
         <p>Değişen veriyi tutmak ve değişince ekranı otomatik güncellemek.</p>
       </header>
@@ -104,7 +104,7 @@ function App() {
         <div><BegeniButonu /></div>
       </section>
 
-      <p className="sonraki">Sonraki proje: 04-olaylar</p>
+      <p className="sonraki">Sonraki proje: 05_events</p>
     </div>
   );
 }

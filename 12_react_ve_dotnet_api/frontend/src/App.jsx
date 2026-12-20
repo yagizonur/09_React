@@ -1,5 +1,5 @@
 /* 
- PROJE 9 - Bitirme Projesi: Stok Yönetimi (React + ASP.NET Core Web API + SQL Server)
+ PROJE 12 - React ve .NET Web API: Stok Yönetimi (React + ASP.NET Core Web API + SQL Server)
 
  React(5173) -fetch -> Web API(5000) - EF Core -> SQL Server(StokDB)
 */
@@ -17,7 +17,7 @@ function App() {
     const[duzenlenen, setDuzenlenen] = useState(null); // null -> form "yeni ürün" modunda
     const[arama, setArama] = useState("");
 
-    // Sayfa açılınca ürünleri bir kez çek(Proje 8'deki kalıp)
+    // Sayfa açılınca ürünleri bir kez çek(Proje 8'deki kalıp. Proje 9'daki useFetch ile de yazılabilirdi)
     useEffect(() => {
     async function veriGetir() {
         try{
@@ -64,7 +64,7 @@ function App() {
     return(
         <div className="sayfa">
             <header className="sayfa-basligi">
-                <small>Proje 9 Bitirme</small>
+                <small>Proje 12</small>
                 <h1>Stok Yönetimi</h1>
                 <p>React + ASP.NET Core Web API + SQL Server ile ürün ekle, listele, güncelle ve sil</p>
             </header>
@@ -102,6 +102,8 @@ function App() {
                 )}
             </div>
             </section>
+
+            <p className="sonraki">Sonraki proje: 13_axios_ve_jwt</p>
         </div>
     );
 }

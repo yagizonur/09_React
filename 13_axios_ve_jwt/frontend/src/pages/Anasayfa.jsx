@@ -3,8 +3,11 @@ import { api } from "../api/istemci.js";
 import { useAuth } from "../context/AuthContext.jsx";
 
 /**
- * API'nin üç farklı korumadaki adresini buradan deneyip durum kodlarını görebilirsiniz.
- *   200 OK · 401 Unauthorized (kimsin?) · 403 Forbidden (yetkin yok)
+ * Deneme sayfası: üç kapıyı deneyip hangisinin açıldığını görün.
+ * Önce misafirken, sonra "ayse" ile, en son "admin" ile deneyip sonuçları karşılaştırın.
+ *   200 OK           → kapı açıldı
+ *   401 Unauthorized → "kartınız yok veya geçersiz"
+ *   403 Forbidden    → "kartınız geçerli ama buraya yetkiniz yok"
  */
 function Anasayfa() {
     const { kullanici } = useAuth();

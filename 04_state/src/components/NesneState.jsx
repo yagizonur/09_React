@@ -1,20 +1,18 @@
 /**
- * NESNE STATE'İ — dizilerdeki kural nesneler için de geçerli: DEĞİŞTİRME, KOPYALA.
+ * NESNE STATE'İ — dizideki kural burada da geçerli: DEĞİŞTİRME, KOPYALA.
  *
- *   YANLIŞ:  kisi.yas = 21;  setKisi(kisi);
- *     → Aynı nesne. React "bu hâlâ aynı nesne" der, ekranı güncellemez.
+ * GERÇEK HAYATTAN
+ *   Görevlide bir oyuncunun bilgi kartı var: ad, yaş, şehir. Yaşı değişti.
+ *   Eski kartı karalamak yerine yeni kart hazırlanır: bilgiler aynen geçirilir, sadece yaş farklı yazılır.
  *
- *   DOĞRU:   setKisi({ ...kisi, yas: 21 });
- *     → { ...kisi } eski nesnenin tüm alanlarını YENİ bir nesneye kopyalar,
- *       ardından yas alanının üzerine yazılır. React yeni nesneyi görür, ekranı günceller.
+ * KODDA
+ *   kisi.yas = 33; setKisi(kisi);     ✗  aynı kart → React değişikliği fark etmez
+ *   setKisi({ ...kisi, yas: 33 });    ✓  yeni kart → ekran güncellenir
+ *              │         └─ sonra yaşın üzerine yaz
+ *              └─ önce bütün bilgileri kopyala
  *
- * NEDEN BÖYLE?
- *   React, state'in değişip değişmediğini içine tek tek bakarak değil,
- *   "bu hâlâ aynı nesne/dizi mi?" diye (referansa bakarak) anlar. Bu çok hızlıdır.
- *   Bu yüzden değişiklik yapmak istediğinde her zaman YENİ bir nesne/dizi vermelisin.
- *
- *   C# ile düşün: iki değişken aynı nesneyi gösteriyorsa, nesnenin içini değiştirmek
- *   referansı değiştirmez. React sadece referansa baktığı için farkı göremez.
+ * DİKKAT: setKisi({ yas: 33 });
+ *   Yeni karta sadece yaşı yazdın; ad ve şehir KAYBOLUR. React eski kartla birleştirmez.
  */
 
 import { useState } from "react";

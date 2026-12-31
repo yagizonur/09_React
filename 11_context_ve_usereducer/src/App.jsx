@@ -2,50 +2,54 @@
  * PROJE 11 — Context API ve useReducer (global state)
  *
  * ═══════════════════════════════════════════════════════════════════
- *  PROBLEM 1: PROP DRILLING (props'u kat kat aşağı taşımak)
+ *  GERÇEK HAYATTAN: BANKA ŞUBESİ
  * ═══════════════════════════════════════════════════════════════════
- *  Bir e-ticaret sitesinde sepet bilgisi birçok yerde lazım:
- *    • Üst menüdeki sepet ikonu (kaç ürün var?)
- *    • Ürün kartındaki "Sepete ekle" butonu
- *    • Sepet sayfası
- *  State'i hepsinin ortak atası olan App'te tutarsak (Proje 4'teki "state'i yukarı taşı"):
+ *  Döviz kuru duvardaki ekranda yazar; merak eden başını kaldırıp bakar.       → Context
+ *  Paranı kendin kasadan almazsın; gişeye fiş verirsin, memur kurallara
+ *  bakar ve işlemi yapar.                                                      → useReducer
+ *
+ *    Duvardaki ekran         → Context.Provider (herkese yayın)
+ *    Ekrana bakmak           → useContext
+ *    Gişeye verilen fiş      → action:  { type: "EKLE", urun }
+ *    Fişi vermek             → dispatch
+ *    Kuralları bilen memur   → reducer
+ *    Hesabın son hali        → state
+ *
+ * ═══════════════════════════════════════════════════════════════════
+ *  PROBLEM 1: PROP DRILLING → ÇÖZÜM: CONTEXT
+ * ═══════════════════════════════════════════════════════════════════
+ *  Duvarda ekran olmasaydı kur bilgisi elden ele, kulaktan kulağa taşınırdı:
  *
  *    App (sepet burada)
- *     └─ Sayfa          sepet={sepet}  ← kullanmıyor, sadece aşağı iletiyor
- *         └─ Vitrin     sepet={sepet}  ← kullanmıyor, sadece aşağı iletiyor
- *             └─ UrunKarti  onEkle={...}  ← nihayet kullanan
+ *     └─ Sayfa          sepet={sepet}  ← kullanmıyor, sadece iletiyor
+ *         └─ Vitrin     sepet={sepet}  ← kullanmıyor, sadece iletiyor
+ *             └─ UrunKarti  sepet={sepet}  ← sonunda kullanan
  *
- *  Aradaki component'ler sırf taşıyıcı oldu. Biri değişirse zincir kopar. Buna "prop drilling" denir.
- *
- *  ÇÖZÜM: Context
- *    1) const SepetContext = createContext();             → bir "yayın kanalı" oluştur
- *    2) <SepetContext.Provider value={...}>               → üstte yayını başlat
- *    3) const sepet = useContext(SepetContext);           → İSTEYEN HER component doğrudan dinler
- *  Aradaki component'lerin hiçbir şey bilmesine gerek kalmaz.
+ *  Buna "prop drilling" denir. Context ile isteyen component bilgiyi doğrudan alır:
+ *    1) const SepetContext = createContext();       → ekranı satın al
+ *    2) <SepetContext.Provider value={...}>         → ekrana bilgiyi yaz
+ *    3) const sepet = useContext(SepetContext);     → ekrana bak
  *
  * ═══════════════════════════════════════════════════════════════════
- *  PROBLEM 2: KARMAŞIK STATE GÜNCELLEMELERİ
+ *  PROBLEM 2: DAĞINIK KURALLAR → ÇÖZÜM: useReducer
  * ═══════════════════════════════════════════════════════════════════
- *  Sepette 5 farklı işlem var: ekle, artır, azalt, sil, temizle. Hepsini useState ile
- *  farklı farklı fonksiyonlarda yazarsak mantık her yere dağılır.
+ *  Her component sepeti kendisi değiştirseydi "adet 0 olunca ürünü çıkar" gibi kurallar
+ *  birçok dosyaya dağılırdı. Component'ler sadece fiş verir, kuralları reducer uygular:
  *
- *  ÇÖZÜM: useReducer
  *    const [state, dispatch] = useReducer(reducer, baslangic);
- *    dispatch({ type: "EKLE", urun })      → "şu olay oldu" diye haber ver
- *    reducer(state, action) → yeniState    → TÜM kurallar tek bir fonksiyonda
+ *    dispatch({ type: "EKLE", urun })     → fişi ver
+ *    reducer(state, action) → yeniState   → memur yeni durumu hesaplar, React ekranı yeniden çizer
  *
- *  Reducer SAF (pure) bir fonksiyondur: aynı girdiye hep aynı çıktıyı verir,
- *  state'i DEĞİŞTİRMEZ, yenisini döndürür (Proje 4'teki "kopyala-değiştir" kuralı).
+ *  Memur keyfine göre davranmaz: aynı fişe hep aynı sonucu verir (içinde API isteği, tarih, rastgele
+ *  sayı olmaz) ve eski state'i karalamaz, yenisini yazar (Proje 4). Buna SAF (pure) fonksiyon denir.
  *
  * C# BENZETMESİ
- *   Context Provider     ≈ DI Container'a servis kaydetmek (builder.Services.AddScoped<ICartService>)
- *   useContext           ≈ constructor'da servisi enjekte almak
- *   reducer + dispatch   ≈ switch(komut.Tip) ile çalışan tek bir "işlem merkezi" metodu
- *   action nesnesi       ≈ Command / DTO
+ *   Provider ≈ servisi DI Container'a kaydetmek · useContext ≈ onu constructor'dan almak
+ *   reducer ≈ switch(komut.Tip) içeren tek bir metot
  *
  * NE ZAMAN CONTEXT?
- *   ✓ Birçok sayfanın ihtiyaç duyduğu veriler: giriş yapan kullanıcı, sepet, tema, dil
- *   ✗ Sadece bir-iki component'in kullandığı veriler → normal props yeterli
+ *   ✓ Birçok yerin ihtiyaç duyduğu bilgi: giriş yapan kullanıcı, sepet, tema, dil
+ *   ✗ Sadece bir-iki component'in kullandığı bilgi → props yeterli
  */
 
 import { TemaProvider } from "./context/TemaContext.jsx";

@@ -2,44 +2,42 @@
  * PROJE 10 — React Router (sayfalar arası geçiş)
  *
  * ═══════════════════════════════════════════════════════════════════
- *  PROBLEM: TEK SAYFA, TEK ADRES
+ *  GERÇEK HAYATTAN: BÜYÜK BİR BİNA
  * ═══════════════════════════════════════════════════════════════════
- *  Şimdiye kadarki tüm projelerimiz tek bir sayfaydı: http://localhost:5173
- *  Gerçek bir sitede ise adresler vardır: /urunler, /urunler/5, /giris ...
- *    • Kullanıcı bir ürünün adresini kopyalayıp arkadaşına gönderebilmeli.
- *    • Tarayıcının Geri / İleri butonları çalışmalı.
- *    • Sayfa değişince tüm site baştan yüklenmemeli (hızlı olmalı).
+ *  Binaya bir kez girersin, sonra odadan odaya geçersin. Her oda değiştirişinde sokağa çıkıp
+ *  kapıdan yeniden girmezsin.
  *
- *  MVC'de her adres sunucuya gidip yeni bir HTML sayfası getiriyordu (ShopController → List.cshtml).
- *  React'te ise sayfa BİR KEZ yüklenir; adres değişince React sadece ilgili component'i değiştirir.
- *  Buna SPA (Single Page Application — Tek Sayfa Uygulaması) denir.
+ *    Bina                       → site
+ *    Oda numarası               → adres (/urunler, /hakkinda)
+ *    Girişteki kat planı        → <Routes>: hangi numarada hangi oda var?
+ *    Odalar                     → sayfalar (pages/ klasörü)
+ *    Koridor                    → Layout: her odada aynı kalan menü ve başlık
+ *    Odaya yürümek              → <Link>
+ *    Sokağa çıkıp yeniden girmek → <a href>: bütün sayfa baştan yüklenir
+ *
+ *  MVC'de her tıklama sunucudan yeni bir HTML sayfası getirir. React'te HTML BİR KEZ yüklenir,
+ *  adres değişince ekrandaki component değişir. Buna SPA (Tek Sayfa Uygulaması) denir.
  *
  * ═══════════════════════════════════════════════════════════════════
- *  ÇÖZÜM: react-router
+ *  KODDA (kurulum: npm install react-router)
  * ═══════════════════════════════════════════════════════════════════
- *  Kurulum:  npm install react-router
+ *  Aşağıdaki liste özet içindir; her birini kullanıldığı dosyada ayrıntılı göreceksiniz.
  *
- *    <BrowserRouter>               → main.jsx'te, en dışta (adres çubuğunu dinler)
- *    <Routes> + <Route>            → "Bu adreste bu component'i göster" tablosu
- *    <Link to="/urunler">          → <a href> yerine. Sayfayı YENİLEMEDEN geçiş yapar.
- *    <NavLink>                     → Link + aktif sayfadaysa "active" sınıfı alır (menüler için)
- *    <Outlet />                    → Ortak düzende (Layout) alt sayfanın çizileceği yer
- *    useParams()                   → /urunler/:id adresindeki id'yi okur
- *    useSearchParams()             → ?kategori=telefon gibi sorgu parametrelerini okur/yazar
- *    useNavigate()                 → Kodla sayfa değiştirir (ör. giriş başarılı → panele git)
- *    <Navigate to="..." />         → Çizildiği anda yönlendirir (korumalı sayfalar için)
+ *    <BrowserRouter>         → en dışta, adres çubuğunu takip eder           (main.jsx)
+ *    <Routes> + <Route>      → "bu adreste bu component" tablosu             (bu dosya)
+ *    <Link>, <NavLink>       → sayfayı yenilemeden geçiş                     (Layout.jsx)
+ *    <Outlet />              → Layout'ta o anki sayfanın yerleşeceği boşluk  (Layout.jsx)
+ *    useParams()             → /urunler/:id adresindeki id                   (UrunDetay.jsx)
+ *    useSearchParams()       → adresteki ?kategori=telefon                   (Urunler.jsx)
+ *    useNavigate()           → tıklama olmadan, kodla sayfa değiştirmek      (Giris.jsx)
+ *    <Navigate to="..." />   → çizildiği anda yönlendirir                    (KorumaliRota.jsx)
  *
  * MVC BENZETMESİ
- *   <Route path="/urunler/:id">     ≈ app.MapControllerRoute(pattern: "products/detail/{id?}")
- *   useParams()                     ≈ action metodunun "int id" parametresi
- *   useSearchParams()               ≈ [FromQuery] string kategori
- *   Layout + <Outlet />             ≈ _Layout.cshtml + @RenderBody()
- *   KorumaliRota                    ≈ [Authorize] attribute'u
- *   path="*"                        ≈ 404 sayfası
+ *   <Route path="urunler/:id"> ≈ MapControllerRoute · useParams ≈ action'ın "int id" parametresi
+ *   Layout + <Outlet /> ≈ _Layout.cshtml + @RenderBody() · KorumaliRota ≈ [Authorize]
  *
  * NOT: "Giriş yapıldı mı?" bilgisini burada App'te tutup props ile aşağı veriyoruz.
- *      Uygulama büyüyünce bu bilgi 5-6 kat aşağıya taşınmak zorunda kalır (prop drilling).
- *      Proje 11'de bunu Context ile çözeceğiz.
+ *      Uygulama büyüyünce bu bilgiyi 5-6 kat taşımak gerekir. Proje 11'de Context ile çözeceğiz.
  */
 
 import { useState } from "react";
@@ -59,22 +57,23 @@ function App() {
 
   return (
     <Routes>
-      {/* Layout tüm sayfaları sarar: menü ve başlık her sayfada aynı, ortadaki <Outlet /> değişir. */}
+      {/* path'i olmayan rota: adresle ilgilenmez, içindeki sayfaları Layout ile sarar.
+          Menü ve başlık her sayfada aynı kalır, sadece Layout'taki <Outlet /> yerine gelen sayfa değişir. */}
       <Route element={<Layout kullanici={kullanici} onCikis={() => setKullanici(null)} />}>
-        {/* index → üst rotanın tam adresi ("/") */}
+        {/* index → sitenin ana adresi ("/") açılınca gösterilecek sayfa */}
         <Route index element={<Anasayfa />} />
         <Route path="urunler" element={<Urunler />} />
-        {/* :id → adresin bu kısmı değişkendir. /urunler/3 → id = "3" */}
+        {/* Baştaki iki nokta "bu kısım değişken" demektir. /urunler/3 → id = "3", /urunler/5 → id = "5" */}
         <Route path="urunler/:id" element={<UrunDetay />} />
         <Route path="hakkinda" element={<Hakkinda />} />
         <Route path="giris" element={<Giris onGiris={setKullanici} />} />
 
-        {/* Korumalı rota: giriş yapılmadıysa /giris'e yönlendirir */}
+        {/* Korumalı rota: bunun içindeki sayfalar giriş ister. Giriş yapılmadıysa /giris'e yönlendirir */}
         <Route element={<KorumaliRota kullanici={kullanici} />}>
           <Route path="panel" element={<Panel kullanici={kullanici} />} />
         </Route>
 
-        {/* Hiçbir rota eşleşmezse (yanlış adres) */}
+        {/* * = "geri kalan her şey". Yukarıdakilerin hiçbiri eşleşmezse 404 sayfası gösterilir */}
         <Route path="*" element={<SayfaBulunamadi />} />
       </Route>
     </Routes>

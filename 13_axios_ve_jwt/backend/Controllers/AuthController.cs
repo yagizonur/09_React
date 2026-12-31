@@ -6,6 +6,9 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace AuthApi.Controllers;
 
+// GERÇEK HAYATTAN: Girişteki danışma masası. İki iş yapar:
+//   giris → kimliğinizi kontrol edip ziyaretçi kartı (token) verir
+//   ben   → kartınıza bakıp "bu kart geçerli, siz Ayşe'siniz" der
 [ApiController]
 [Route("api/auth")]
 public class AuthController(KullaniciDeposu kullanicilar, TokenServisi tokenServisi) : ControllerBase
@@ -21,6 +24,7 @@ public class AuthController(KullaniciDeposu kullanicilar, TokenServisi tokenServ
         if (k is null || k.Sifre != model.Sifre)
             return Unauthorized(new { mesaj = "Kullanıcı adı veya şifre hatalı." });
 
+        // Bilgiler doğru: token üret ve React'e gönder.
         return tokenServisi.Uret(k);
     }
 
@@ -30,7 +34,8 @@ public class AuthController(KullaniciDeposu kullanicilar, TokenServisi tokenServ
     [HttpGet("ben")]
     public ActionResult<KullaniciDto> Ben()
     {
-        // User: token'dan okunan kimlik. Id'yi token'ın içindeki claim'den alıyoruz.
+        // User: ASP.NET Core'un token'dan okuyup bizim için doldurduğu kimlik bilgisi.
+        // Kullanıcının Id'sini token üretilirken içine yazmıştık (TokenServisi.cs), şimdi geri okuyoruz.
         var id = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
         var k = kullanicilar.Bul(id);
         if (k is null) return Unauthorized();

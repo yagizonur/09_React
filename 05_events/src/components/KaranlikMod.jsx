@@ -1,17 +1,15 @@
 /*
-Görev: Butona basınca kutunun arka planı siyah, yazısı beyaz olsun; tekrar basınca eski haline dönsün.
-
+ * Görev: Butona basınca kutunun arka planı koyu, yazısı beyaz olsun; tekrar basınca eski haline dönsün.
  *
- * ÇÖZÜMÜN MANTIĞI
- *   1) Tek bir bilgi yeterli: karanlık mod açık mı? → true/false state
- *   2) Buton tıklanınca bu bilgiyi tersine çevir: setKaranlik(!karanlik)
- *   3) Renkleri, buton yazısını state'e göre HESAPLA (ternary ile).
- *      Arka plan rengi, yazı rengi, buton yazısı için ayrı state'ler TUTMA;
- *      hepsi tek bir "karanlik" değerinden türetilebilir.
+ * GERÇEK HAYATTAN
+ *   Kapının yanındaki ışık düğmesi: tek düğmeye basarsın, odadaki her şey birlikte
+ *   aydınlanır veya kararır. Duvar, masa ve halı için ayrı düğme yoktur.
  *
- * Bu, React'in temel düşünce şeklidir: "Ekranın hangi hâlleri var?" diye sor,
- * o hâlleri state ile ifade et, gerisini JSX'te state'e göre hesapla.
-*/
+ * KODDA
+ *   1) Tek düğme = tek state: karanlik (true/false)
+ *   2) Basılınca tersine çevir: setKaranlik(!karanlik)
+ *   3) Arka plan, yazı rengi ve buton yazısı bu tek bilgiden HESAPLANIR (ternary ile).
+ */
 
 import { useState } from "react";
 

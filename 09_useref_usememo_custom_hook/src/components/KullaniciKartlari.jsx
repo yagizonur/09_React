@@ -1,8 +1,15 @@
 /**
  * KullaniciKartlari — useFetch custom hook'unun kullanımı
  *
- * Proje 8'deki KullaniciListesi ile karşılaştırın: orada 3 state + useEffect vardı,
- * burada tek satır. Butona basınca adres değişir → useFetch yeni isteği kendisi atar.
+ * GERÇEK HAYATTAN
+ *   Her müşteri için baştan dilekçe yazmak yerine hazır formu alır, sadece adı doldurursun.
+ *   Hazır form useFetch, doldurduğun boşluk ise adrestir.
+ *
+ * KODDA
+ *   Proje 8'deki KullaniciListesi ile karşılaştırın: orada 3 state + 1 useEffect vardı, burada tek satır.
+ *
+ *   "Kullanıcı 3"e bas → setId(3) → yeniden çizim → adres ".../users/3" olur
+ *   → useFetch adresin değiştiğini görür ve yeni isteği kendisi atar
  */
 
 import { useState } from "react";

@@ -2,50 +2,52 @@
  * PROJE 6 — Koşullar ve listeler
  *
  * ═══════════════════════════════════════════════════════════════════
- *  PROBLEM
+ *  GERÇEK HAYATTAN: TİYATRO VESTİYERİ
  * ═══════════════════════════════════════════════════════════════════
- *  JSX içindeki { } sadece DEĞER ÜRETEN ifadeleri kabul eder. if ve for değer üretmez,
- *  bu yüzden JSX içine yazılamaz. Peki "giriş yaptıysa şunu göster" ya da
- *  "her ürün için bir kart çiz" nasıl yapılır?
+ *  Montunu bırakırsın, sana bir numara verilir. Görevli montları askıya dizer.
+ *
+ *    "Yer varsa al, yoksa 'Dolu' yazısını göster"  → koşul  (ternary, &&)
+ *    Her mont için bir askı hazırlamak             → map
+ *    Sadece siyah montlara bakmak                  → filter
+ *    Montun numarası                               → key
  *
  * ═══════════════════════════════════════════════════════════════════
  *  KOŞUL: if yerine ternary ve &&
  * ═══════════════════════════════════════════════════════════════════
- *    kosul ? <A /> : <B />     → iki seçenekten BİRİ mutlaka gösterilir (if-else gibi)
- *    kosul && <A />            → koşul doğruysa A, yanlışsa HİÇBİR ŞEY (sadece if gibi)
+ *  JSX'teki { } içine if ve for yazılamaz (Proje 2). Yerine şunları kullanırız:
+ *    kosul ? <A /> : <B />     → ikisinden BİRİ mutlaka gösterilir
+ *    kosul && <A />            → doğruysa A, yanlışsa HİÇBİR ŞEY
  *
- *    && TUZAĞI: Soldaki değer 0 ise React ekrana "0" yazar.
- *      {liste.length && <p>...</p>}       ✗  liste boşken ekranda "0" görünür
- *      {liste.length > 0 && <p>...</p>}   ✓  her zaman karşılaştırma yaz
+ *    && TUZAĞI: Soldaki değer 0 ise ekrana "0" yazılır. (Nedeni: GirisDurumu.jsx)
+ *      {liste.length && <p>...</p>}       ✗
+ *      {liste.length > 0 && <p>...</p>}   ✓
  *
- *    Not: JSX'in DIŞINDA, fonksiyonun gövdesinde normal if kullanılabilir (erken return):
+ *    return'den ÖNCE normal if kullanılabilir. Buna "erken return" denir:
  *      if (liste.length === 0) return <p>Liste boş</p>;
  *
  * ═══════════════════════════════════════════════════════════════════
  *  LİSTE: for yerine map
  * ═══════════════════════════════════════════════════════════════════
  *    {dizi.map(eleman => <li key={eleman.id}>{eleman.ad}</li>)}
- *
- *  map her elemanı bir JSX elemanına dönüştürür ve yeni bir dizi döndürür.
- *  React, JSX elemanlarından oluşan bir diziyi görünce hepsini sırayla ekrana basar.
+ *  Her eleman için bir <li> hazırlanır, React hepsini sırayla ekrana basar.
  *
  * ═══════════════════════════════════════════════════════════════════
- *  key NEDİR, NEDEN ŞART?
+ *  key NEDEN ŞART?
  * ═══════════════════════════════════════════════════════════════════
- *  Liste değiştiğinde (eleman eklenince, silinince, sıralanınca) React hangi satırın
- *  hangisi olduğunu anlamak zorundadır; yoksa bütün listeyi baştan çizer ya da
- *  satırları karıştırır. key, her satırın KİMLİK KARTIDIR.
+ *  Numara olmasaydı görevli montları "soldan üçüncü" diye hatırlamak zorunda kalırdı.
+ *  Baştaki mont alınınca herkes bir kayar ve sana başkasının montu gelirdi.
+ *  Numara varsa sıra değişse de herkes kendi montunu alır.
  *
- *    ✓ Verideki benzersiz id:     key={urun.id}
- *    ~ Benzersizse değerin kendisi: key={meyve}  (aynı değer iki kez yoksa)
- *    ✗ Math.random()               (her çizimde değişir, kimlik olmaz)
- *    ~ Dizi sırası (index)         (liste hiç değişmiyorsa olur, değişiyorsa hataya yol açar)
+ *  React da liste değişince "bu satır az önceki hangi satırdı?" diye sorar; cevabı key'dir.
+ *    ✓ key={urun.id}      her elemanın kendi numarası
+ *    ~ key={meyve}        aynı değer iki kez yoksa olur
+ *    ~ key={index}        "soldan üçüncü" demektir; liste değişiyorsa sorun çıkarır
+ *    ✗ Math.random()      her çizimde numarayı değiştirmek demektir
  *
- *  key unutulursa konsolda "Each child in a list should have a unique key prop" uyarısı çıkar.
+ *  Unutulursa konsolda "Each child in a list should have a unique key prop" uyarısı çıkar.
  *
  * C# BENZETMESİ
  *   map ≈ LINQ Select · filter ≈ Where · key ≈ veritabanındaki primary key
- *   Razor'daki @foreach ile aynı işi görür, sadece bir ifade olarak yazılır.
  */
 
 import GirisDurumu from "./components/GirisDurumu.jsx";

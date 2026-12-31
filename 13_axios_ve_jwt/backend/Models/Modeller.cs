@@ -7,7 +7,7 @@ public class Kullanici
     public int Id { get; set; }
     public string KullaniciAdi { get; set; } = "";
     public string AdSoyad { get; set; } = "";
-    public string Sifre { get; set; } = ""; // Sadece ders için düz metin. E-Ticaret projesinde Identity ile hash'lenir.
+    public string Sifre { get; set; } = ""; // Ders için düz metin. Gerçek projede şifre ASLA böyle saklanmaz, hash'lenir (geri çevrilemez hale getirilir); E-Ticaret projesinde Identity ile.
     public string Rol { get; set; } = "uye";
 }
 
@@ -21,7 +21,8 @@ public class GirisModel
     public string Sifre { get; set; } = "";
 }
 
-// React'e dönen cevap. Şifre ASLA geri gönderilmez.
+// React'e dönen cevaplar. DTO = "taşıma nesnesi": sadece dışarı çıkmasında sakınca olmayan alanlar.
+// Kullanici sınıfını doğrudan döndürseydik Sifre alanı da React'e giderdi.
 public record KullaniciDto(int Id, string KullaniciAdi, string AdSoyad, string Rol);
 public record GirisCevabi(string Token, DateTime BitisZamani, KullaniciDto Kullanici);
 

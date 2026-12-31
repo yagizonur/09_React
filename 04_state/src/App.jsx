@@ -2,48 +2,50 @@
  * PROJE 4 — State (useState)
  *
  * ═══════════════════════════════════════════════════════════════════
- *  STATE NEDİR?
+ *  GERÇEK HAYATTAN: MAÇ SKOR TABELASI
  * ═══════════════════════════════════════════════════════════════════
- *  Component'in kendi içinde tuttuğu ve zamanla DEĞİŞEN veridir.
- *  Örnekler: sayaçtaki sayı, menünün açık/kapalı olması, sepetteki ürünler, input'a yazılan metin.
+ *  Gol olunca kimse tabelaya tırmanıp rakamı eliyle değiştirmez.
+ *  Masadaki görevliye "skor 1 oldu" denir; görevli kaydeder, tabela yenilenir.
  *
- *  React'in temel kuralı:  EKRAN = f(STATE)
- *    Ekran, state'in bir sonucudur. State değişince React ekranı yeniden hesaplar.
- *    Sen ekranı DEĞİL, state'i değiştirirsin. (Düz JS'deki getElementById / innerText yok.)
+ *    Tabeladaki skor       → state      (zamanla değişen bilgi)
+ *    Masadaki görevli      → React      (bilgiyi saklar, ekranı yeniler)
+ *    Görevliye haber vermek → setSayi(1) (değiştirmenin tek yolu)
+ *    Tabela                → ekran
+ *
+ *  Yani React'te ekranı DEĞİL, state'i değiştirirsin. Ekranı React günceller.
+ *  Bu dersteki bütün örneklerde aynı tabelayı kullanacağız.
+ *
+ *  Benzetmenin eksik yanı: gerçek tabelada sadece rakam değişir. React ise component
+ *  fonksiyonunu BAŞTAN çalıştırır. Buna "çizim" (render) diyoruz. (Sayac.jsx)
  *
  * ═══════════════════════════════════════════════════════════════════
  *  YAZIMI
  * ═══════════════════════════════════════════════════════════════════
  *    import { useState } from "react";
- *    const [deger, setDeger] = useState(baslangicDegeri);
+ *    const [sayi, setSayi] = useState(0);
  *
- *    deger     → şu anki değer (okumak için)
- *    setDeger  → değeri değiştirmek için TEK yol; çağrılınca component yeniden çizilir
+ *    sayi      → şu anki değer (okumak için)
+ *    setSayi   → değeri değiştirmek için
+ *    0         → başlangıç değeri (maç 0 ile başlar)
  *
  * ═══════════════════════════════════════════════════════════════════
  *  5 ALTIN KURAL
  * ═══════════════════════════════════════════════════════════════════
- *  1. State'i sadece set fonksiyonuyla değiştir.      sayi = 5  ✗      setSayi(5)  ✓
- *  2. set HEMEN değiştirmez; yeni değer bir sonraki çizimde gelir.           (AnlikDeger.jsx)
- *  3. Yeni değer eskisine dayanıyorsa fonksiyon ver: setSayi(o => o + 1)    (UcKezArtir.jsx)
- *  4. Dizi/nesneyi değiştirme, KOPYALA: [...liste, yeni], { ...kisi, yas: 21 }
- *                                                        (MeyveListesi.jsx, NesneState.jsx)
- *  5. useState'i component'in EN ÜSTÜNDE çağır; if, for veya iç fonksiyon içinde çağırma.
- *     (React, state'leri çağrılma SIRASINA göre tanır; sıra her çizimde aynı olmalı.)
+ *  1. State'i sadece set fonksiyonuyla değiştir.   sayi = 5  ✗    setSayi(5)  ✓
+ *  2. Yeni değer hemen değil, bir sonraki çizimde gelir.              (AnlikDeger.jsx)
+ *  3. Yeni değer eskisine dayanıyorsa fonksiyon ver:
+ *     setSayi(onceki => onceki + 1)                                   (UcKezArtir.jsx)
+ *  4. Diziyi ve nesneyi değiştirme, KOPYALA.       (MeyveListesi.jsx, NesneState.jsx)
+ *  5. useState'i component'in EN ÜSTÜNDE çağır; if veya döngü içine koyma.
+ *     (React state'leri isimleriyle değil SIRASIYLA tanır; biri atlanırsa değerler karışır.)
  *
  * ═══════════════════════════════════════════════════════════════════
- *  PROPS İLE FARKI
+ *  PROPS MU, STATE Mİ, NORMAL DEĞİŞKEN Mİ?
  * ═══════════════════════════════════════════════════════════════════
- *    Props → dışarıdan gelir, SADECE OKUNUR (fonksiyon parametresi gibi)
- *    State → component'in kendi içindedir, set ile DEĞİŞTİRİLİR (private field gibi)
- *
- * ═══════════════════════════════════════════════════════════════════
- *  NE STATE OLMALI, NE OLMAMALI?
- * ═══════════════════════════════════════════════════════════════════
- *    ✓ Zamanla değişen ve ekranı etkileyen veri → state
- *    ✗ Hiç değişmeyen veri → normal const
- *    ✗ Başka state'lerden hesaplanabilen veri (toplam, filtrelenmiş liste) → her çizimde hesapla
- 
+ *    Dışarıdan geliyor, burada değişmiyor      → props         (takımın adı)
+ *    Zamanla değişiyor ve ekranda etkisi var   → state         (skor)
+ *    Hiç değişmiyor                            → normal const  (oyuncu sayısı: 11)
+ *    Başka bilgiden hesaplanabiliyor           → hesapla       (kim önde? skordan belli)
  */
 
 import YanlisSayac from "./components/YanlisSayac.jsx";

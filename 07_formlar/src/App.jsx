@@ -2,28 +2,27 @@
  * PROJE 7 — Formlar
  *
  * ═══════════════════════════════════════════════════════════════════
- *  PROBLEM
+ *  GERÇEK HAYATTAN: GARSONUN SİPARİŞ DEFTERİ
  * ═══════════════════════════════════════════════════════════════════
- *  Düz HTML'de input kendi değerini kendisi tutar; okumak için getElementById(...).value yazarız.
- *  React'te ise "ekran = state'in sonucu" kuralı var. Input'un değeri de state'te olmalı ki
- *  React onu bilsin, başka yerlerde kullanabilsin, gerektiğinde temizleyebilsin.
+ *  Sen söylersin, garson deftere yazar, sonra defterden sana okur. Mutfak konuşulanlara
+ *  değil DEFTERE bakar. Defterde ne yazıyorsa sipariş odur.
+ *
+ *    Söylediğin          → input'a yazdığın
+ *    Defter              → state
+ *    Garsonun yazması    → onChange
+ *    Defterden okuması   → value
+ *    "Siparişi gönder"   → onSubmit
  *
  * ═══════════════════════════════════════════════════════════════════
- *  CONTROLLED INPUT (kontrollü alan)
+ *  KODDA: CONTROLLED INPUT (kontrollü alan)
  * ═══════════════════════════════════════════════════════════════════
  *    const [isim, setIsim] = useState("");
  *    <input value={isim} onChange={e => setIsim(e.target.value)} />
  *
- *    value    → input HER ZAMAN state'teki değeri gösterir
- *    onChange → kullanıcı yazınca state güncellenir
+ *  Her tuşta aynı döngü yaşanır:
+ *    "A" yazılır → onChange → setIsim("A") → yeniden çizim → input value'dan "A" gösterir
  *
- *  DÖNGÜ (her tuş vuruşunda):
- *    kullanıcı "A" yazar → onChange çalışır → setIsim("A") → component yeniden çizilir
- *    → input value={isim} ile "A"yı gösterir
- *
- *  Tek doğruluk kaynağı state'tir. Input sadece state'i gösteren bir ayna gibidir.
- *  Bu yüzden value verip onChange VERMEZSEN input kilitlenir: kullanıcı yazsa bile
- *  state değişmez, input da hep eski değeri gösterir.
+ *  onChange yazmazsan garson deftere hiçbir şey yazmaz: input kilitlenir, yazdığın görünmez.
  *
  * ═══════════════════════════════════════════════════════════════════
  *  FORM GÖNDERME
@@ -35,15 +34,13 @@
  *      ...
  *    }
  *
- *  Tarayıcı, form gönderilince varsayılan olarak SAYFAYI YENİLER (eski usul sunucuya gönderme).
- *  Sayfa yenilenirse bütün React state'i sıfırlanır. e.preventDefault() bunu engeller.
+ *  Tarayıcı form gönderilince kendiliğinden SAYFAYI YENİLER. Bu, garsonun her siparişten sonra
+ *  defteri çöpe atması gibidir: bütün state silinir. e.preventDefault() "atma, bende kalsın" demektir.
  *
- *  onSubmit hem butona tıklanınca hem de input'ta Enter'a basılınca çalışır.
- *  Bu yüzden butona onClick yerine forma onSubmit vermek daha doğrudur.
+ *  onSubmit hem butona tıklanınca hem input'ta Enter'a basılınca çalışır.
+ *  Bu yüzden butona onClick yerine forma onSubmit veririz.
  *
- * C# BENZETMESİ
- *   Controlled input ≈ WPF'teki TwoWay binding'in elle yapılmış hali.
- *   e.preventDefault() ≈ olayın varsayılan davranışını iptal etmek (e.Cancel = true gibi).
+ * C# BENZETMESİ: Controlled input ≈ WPF'teki TwoWay binding'in elle yazılmış hali.
  */
 
 import IsimKutusu from "./components/IsimKutusu.jsx";

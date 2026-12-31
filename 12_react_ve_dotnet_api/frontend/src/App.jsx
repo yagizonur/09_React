@@ -1,7 +1,28 @@
-/* 
- PROJE 12 - React ve .NET Web API: Stok Yönetimi (React + ASP.NET Core Web API + SQL Server)
+/*
+ PROJE 12 - Stok Yönetimi (React + ASP.NET Core Web API + SQL Server)
 
- React(5173) -fetch -> Web API(5000) - EF Core -> SQL Server(StokDB)
+ GERÇEK HAYATTAN: MAĞAZA VE DEPO
+   Müşteri depoya giremez. Tezgâhtara söyler; tezgâhtar isteği kontrol eder, depoya gider,
+   ürünü getirir veya "yok" der.
+
+     Müşteri      -> React        (5173)
+     Tezgâhtar    -> Web API      (5000)
+     Depo         -> SQL Server   (StokDB)
+
+   Neden müşteri depoya giremiyor? Girseydi istediğini alır, istediğini bozardı.
+   React de veritabanına asla doğrudan bağlanmaz; kuralları API uygular.
+
+ KODDA
+   React  --axios-->  Web API  --EF Core-->  SQL Server      (cevap aynı yoldan döner)
+
+   App.jsx          -> state'ler burada: ürün listesi, düzenlenen ürün, arama metni
+   UrunFormu.jsx    -> ekleme ve düzenleme formu
+   UrunListesi.jsx  -> tablo; butonlara basılınca App'e haber verir
+   api.js           -> API'ye giden bütün istekler
+
+ EKRAN NASIL GÜNCELLENİYOR?
+   Tezgâhtar "ürünü sildim" deyince bütün depoyu yeniden saydırmayız, elimizdeki listeden çizeriz.
+   Kodda da listeyi baştan çekmiyoruz; sunucu onaylayınca "urunler" state'ini biz güncelliyoruz.
 */
 
 import { useState, useEffect } from "react";
@@ -17,7 +38,8 @@ function App() {
     const[duzenlenen, setDuzenlenen] = useState(null); // null -> form "yeni ürün" modunda
     const[arama, setArama] = useState("");
 
-    // Sayfa açılınca ürünleri bir kez çek(Proje 8'deki kalıp. Proje 9'daki useFetch ile de yazılabilirdi)
+    // Sayfa açılınca ürünleri bir kez çek (Proje 8'deki kalıp).
+    // Proje 9'daki useFetch burada yetmezdi: o sadece veriyi okur, biz listeyi sonradan değiştiriyoruz.
     useEffect(() => {
     async function veriGetir() {
         try{
@@ -32,7 +54,10 @@ function App() {
     veriGetir();
     }, []);
 
-    // Form gönderilince çağrılır. Hatayı burada yakalamıyoruz; UrunFormu yakalayıp kendisi gösterir.
+    // Form gönderilince UrunFormu bunu çağırır.
+    //   duzenlenen doluysa → güncelleme: listedeki eski ürünün yerine yenisini koy (map)
+    //   duzenlenen null ise → ekleme: yeni ürünü listenin başına koy
+    // Burada try/catch yok: hata UrunFormu'na geçer, o yakalayıp formun altında gösterir.
     async function handleKaydet(bilgi) {
         if(duzenlenen){
             const guncel = await urunGuncelle(duzenlenen.id, bilgi);
@@ -44,11 +69,13 @@ function App() {
         }
     }
 
+    // Önce onay iste, sonra sunucudan sil, başarılı olursa listeden de çıkar (filter).
     async function handleSil(urun) {
         if(!confirm(`"${urun.ad}" silinsin mi?`)) return;
         try{
             await urunSil(urun.id);
             setUrunler(urunler.filter((u) => u.id !== urun.id));
+            // Silinen ürün o sırada formda açıksa formu "yeni ürün" moduna döndür.
             if(duzenlenen?.id === urun.id) setDuzenlenen(null);
         }catch(err){
             alert("Silinemedi: " + err.message);
@@ -57,7 +84,7 @@ function App() {
 
     // Hesaplanan değer: aramaya uyan ürünler(state değil, her çizimde hesaplanır.)
     const gosterilecek = urunler.filter((u) => 
-    u.ad.toLowerCase("tr").includes(arama.trim().toLocaleLowerCase("tr"))
+    u.ad.toLocaleLowerCase("tr").includes(arama.trim().toLocaleLowerCase("tr"))
     );
 
 
@@ -72,7 +99,11 @@ function App() {
             <section className="ornek">
                 <h2>{duzenlenen ? `${duzenlenen.ad}` : "Yeni ürün ekle"}</h2>
                 <div>
-                    {/* key değişince React formu silip yeniden oluşturur -> from, seçilen ürünün bilgileriyle açılır */}
+                    {/* BURADAKİ key LİSTE İÇİN DEĞİL, FORMU SIFIRLAMAK İÇİN
+                        UrunFormu alanları kendi state'inde tutar ve başlangıç değeri sadece İLK çizimde
+                        okunur (Proje 4). key olmasaydı "Düzenle"ye basınca form eski yazılarla kalırdı.
+                        key değişince React "bu başka bir form" der: eskisini siler, yenisini oluşturur.
+                        Yeni form da seçilen ürünün bilgileriyle açılır. */}
                     <UrunFormu
                     key={duzenlenen?.id ?? "yeni"}
                     duzenlenen = {duzenlenen}
@@ -85,11 +116,11 @@ function App() {
             <section className="ornek">
             <h2>Ürünler ({urunler.length})</h2>
             {/*
-             <> </> (Fragment): koymamızın sebebi bir bileşenin(Component) geriye döndürdüğü(return ettiği)
-             JSX kodunun tek bir ana eleman(parent) tarafından sarmalanması gerekir. Eğer kodumuzu 
-             fazladan bir div içine alıp HTML yapısını bozmak veya gereksiz DOM düğümleri(nodes) eklemek istemiyorsak, bu boş etiketleri kullanırız.
-             İşlevsiz div etiketleri eklenmesini engeller.
-             CSS tarafında da gereksiz bir div düzenlemesinin önüne geçer. 
+             <> </> (Fragment) NEDİR?
+             JSX'te bir yere tek bir eleman yazılabilir. Aşağıda ise && işaretinden sonra iki eleman var:
+             <input> ve <UrunListesi>. İkisini bir şeyin içine koymak zorundayız.
+             <div> da koyabilirdik ama sayfaya gereksiz bir kutu eklenir, CSS düzeni bozulabilirdi.
+             Fragment iki elemanı birlikte tutar ama sayfaya hiçbir etiket eklemez. 
             */}
             <div>
                 {yukleniyor && <Yukleniyor />}

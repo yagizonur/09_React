@@ -1,12 +1,18 @@
 /**
  * SepetContext — useReducer + Context birlikte (en çok kullanılan kalıp)
  *
- *   useReducer   → sepetin state'ini ve kurallarını yönetir
- *   Context      → bu state'i ve işlem fonksiyonlarını tüm uygulamaya yayınlar
- *   localStorage → sayfa yenilense de sepet kaybolmasın
+ * GERÇEK HAYATTAN: şubenin tamamı burada bir araya geliyor
+ *   Memur (kurallar)              → sepetReducer
+ *   Duvardaki ekran (yayın)       → Context
+ *   Gece kasada saklanan defter   → localStorage (sayfa yenilense de sepet durur)
+ *   Hazır basılı fişler           → ekle(), artir(), azalt()...
  *
- * Component'ler dispatch({ type: ... }) yazmak zorunda kalmasın diye
- * ekle(), artir(), azalt() gibi okunaklı fonksiyonlar hazırlıyoruz.
+ * KODDA: "Sepete ekle"ye basılınca
+ *   1) UrunKarti     ekle(urun) çağırır                      → hazır fişi doldurur
+ *   2) Bu dosya      dispatch({ type: "EKLE", urun }) yapar  → fişi gişeye verir
+ *   3) sepetReducer  yeni sepeti hesaplayıp döndürür         → memur işlemi yapar
+ *   4) React         state'i günceller, Provider'ı yeniden çizer
+ *   5) Provider      yeni değeri yayınlar                    → ekran güncellenir, bakan herkes görür
  */
 
 import { createContext, useContext, useReducer, useEffect } from "react";
@@ -14,7 +20,7 @@ import { sepetReducer, sepetOzeti, BASLANGIC } from "./sepetReducer.js";
 
 const SepetContext = createContext(null);
 
-// useReducer'ın 3. parametresi: başlangıç state'ini hesaplayan fonksiyon (sadece ilk çizimde çalışır)
+// Kayıtlı sepeti okur. Kayıt yoksa (null) veya bozuksa boş sepetle başlar.
 function kayittanYukle() {
     try {
         return JSON.parse(localStorage.getItem("sepet")) ?? BASLANGIC;
@@ -24,6 +30,9 @@ function kayittanYukle() {
 }
 
 export function SepetProvider({ children }) {
+    // 1. parametre: kurallar   2. parametre: başlangıç state'i
+    // 3. parametre: başlangıç state'ini hesaplayan fonksiyon. Sadece ilk çizimde çalışır ve
+    //    state onun döndürdüğü değerle başlar.
     const [state, dispatch] = useReducer(sepetReducer, BASLANGIC, kayittanYukle);
 
     // Sepet her değiştiğinde tarayıcıya kaydet
@@ -35,6 +44,7 @@ export function SepetProvider({ children }) {
         }
     }, [state]);
 
+    // Yayınlanacak paket: useSepet() çağıran component'ler tam olarak bu nesneyi alır.
     const deger = {
         kalemler: state.kalemler,
         kupon: state.kupon,
@@ -52,6 +62,7 @@ export function SepetProvider({ children }) {
 
 // eslint-disable-next-line react-refresh/only-export-components
 export function useSepet() {
+    // <SepetProvider> dışında kullanılırsa ctx null gelir; ne yapılacağını söyleyen bir hata verelim.
     const ctx = useContext(SepetContext);
     if (!ctx) throw new Error("useSepet, <SepetProvider> içinde kullanılmalı.");
     return ctx;

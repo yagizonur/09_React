@@ -2,21 +2,21 @@
  * KullaniciListesi — sayfa açılınca API'den veri çekmek
  *
  * Bu component, React'te veri çekmenin STANDART KALIBIDIR: 3 state + 1 useEffect.
- * Başka bir API'den başka bir veri çekerken de aynı iskeleti kullanırsın.
  *
- * ZAMAN ÇİZELGESİ
- *   1) İlk çizim: yukleniyor = true → ekranda "Yükleniyor..."
- *   2) Çizimden sonra useEffect çalışır → fetch ile istek gönderilir
- *   3) Cevap gelir (birkaç yüz milisaniye sonra):
- *        başarılıysa → setKullanicilar(veri)
- *        hata varsa  → setHata(mesaj)
- *      her iki durumda → setYukleniyor(false)
- *   4) State değişti → yeniden çizim → bu sefer liste (veya hata) görünür
- *   5) Bağımlılık dizisi [] olduğu için useEffect bir daha çalışmaz → döngü yok
+ * RESTORANDA                               KODDA
+ *   1) Masaya oturdun, tabak boş           İlk çizim: yukleniyor = true → "Yükleniyor..."
+ *   2) Siparişi verdin                     useEffect çalışır, fetch isteği gönderir
+ *   3) Yemek geldi                         setKullanicilar(veri)
+ *      veya "kalmamış" dendi               setHata(mesaj)
+ *   4) İki durumda da bekleme bitti        setYukleniyor(false)
+ *   5) Yeniden sipariş vermezsin           [] sayesinde useEffect tekrar çalışmaz
  *
- * async / await
- *   fetch bir Promise döndürür (C#'taki Task gibi): "cevap gelince haber vereceğim."
- *   await, cevap gelene kadar bekler. C#'taki async/await ile aynı mantık.
+ * async / await NEDİR?
+ *   Sipariş verince yemek o an gelmez; garson "hazır olunca getireceğim" der.
+ *   fetch de cevap yerine bir SÖZ verir (Promise; C#'taki Task gibi).
+ *   await, söz yerine gelene kadar fonksiyonu o satırda bekletir. Bu sırada sayfa DONMAZ;
+ *   sen yemeği beklerken restoran çalışmaya devam eder.
+ *   await sadece başına async yazılmış fonksiyonlarda kullanılabilir.
  */
 
 import { useState, useEffect } from "react";
@@ -28,16 +28,18 @@ function KullaniciListesi(){
     const[hata, setHata] = useState(null); // Hata mesajı(yoksa null)
 
     useEffect(() => {
-        // useEffect'e verilen fonksiyonun KENDİSİ async olamaz(React buna izin vermez)
+        // useEffect'e verilen fonksiyonun KENDİSİ async yapılmaz: async fonksiyon hep Promise döndürür,
+        // React ise buradan ya hiçbir şey ya da bir temizlik fonksiyonu bekler (Proje 9).
         // Bu yüzden içeride async bir fonksiyon tanımlayıp hemen altında çağırıyoruz.
 
         async function veriGetir(){
             try{
-                // 1. İsteği gönder ve cevabı bekle.
+                // 1) İsteği gönder ve cevabı bekle.
                 const cevap = await fetch("https://jsonplaceholder.typicode.com/users");
 
-                // 2) Sunucu hata kodu döndürdüyse(404, 500...) kendimiz hata fırlatarız.
-                // (fetch sadece bağlantı koparsa kendiliğinden hata verir.)
+                // 2) Sunucu hata kodu döndürdüyse (404, 500...) hatayı kendimiz fırlatırız.
+                // Çünkü fetch için "sunucudan 404 geldi" de bir cevaptır; sadece hiç cevap
+                // alamazsa (ör. internet yoksa) kendiliğinden hata verir.
                 if(!cevap.ok) throw new Error("Sunucu hatası");
 
                 // 3) Cevabın gövdesindeki JSON metnini JavaScript dizisine çevir.
@@ -56,7 +58,7 @@ function KullaniciListesi(){
         veriGetir();
     }, []); // Boş dizi -> sadece sayfa açılınca bir kez çalış
 
-    // Üç durumu sırayla kontrol et(erken return, Proje 6)
+    // Üç durumu sırayla kontrol et (erken return, Proje 6)
     if(yukleniyor) return <Yukleniyor/>;
     if(hata) return <p className="hata">Hata: {hata}</p>;
 

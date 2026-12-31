@@ -1,30 +1,27 @@
 /**
  * Kutu — "children" prop'u
  *
- * Normal props'lar attribute olarak gönderilir:   <Kutu baslik="Duyuru" />
- * children ise açılış ve kapanış etiketinin ARASINA yazılan içeriktir:
+ * GERÇEK HAYATTAN
+ *   isim ve boy bardağın ÜZERİNE yazılır; kahve ise bardağın İÇİNE konur.
+ *   Bardak içinde çay mı kahve mi olduğunu bilmez, ne konursa onu taşır.
  *
- *   <Kutu baslik="Duyuru">
- *     <p>Yarın ders yok.</p>        ← bu kısım "children" olarak gelir
+ * KODDA
+ *   <Kutu baslik="Duyuru">          ← baslik: üzerine yazılan (normal prop)
+ *     <p>Yarın ders yok.</p>        ← children: içine konan
  *   </Kutu>
  *
- * React bunu otomatik olarak children adıyla gönderir; ayrıca bir şey yazmana gerek yok.
+ *   Açılış ve kapanış etiketinin arasına yazılanlar, React tarafından "children" adıyla
+ *   kendiliğinden gönderilir. Kutu çerçeveyi çizer, children'ı içine yerleştirir.
  *
- * NE İŞE YARAR?
- *   Kutu içeriğin ne olduğunu bilmek zorunda değil. Sadece çerçeveyi ve başlığı çizer,
- *   içine ne verilirse onu koyar. Bu sayede aynı Kutu'yu duyuru, form, resim, buton...
- *   ne olursa olsun sarmak için kullanabilirsin.
- *
- *   Kart, modal (açılır pencere), panel, sayfa düzeni gibi "kap" görevi gören
- *   component'ler hep böyle yazılır.
- *
- * C# BENZETMESİ: Razor'daki layout sayfasının @RenderBody() satırı gibi düşün.
+ * NEREDE İŞE YARAR?
+ *   Başka içerikleri saran her yerde: kart, açılır pencere (modal), panel, sayfa düzeni.
+ *   C#'taki karşılığı: _Layout.cshtml'deki @RenderBody()
  */
 function Kutu({baslik, children}){
     return(
         <div className="kart" style={{marginBottom: 10}}>
             <h3>{baslik}</h3>
-            {/* İçeriğin yerleşeceği yer */}
+            {/* <Kutu> ile </Kutu> arasına yazılanlar tam buraya yerleşir */}
             {children}
         </div>
     );

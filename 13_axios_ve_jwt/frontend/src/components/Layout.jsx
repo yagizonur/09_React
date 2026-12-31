@@ -15,7 +15,8 @@ function Layout() {
             <nav className="menu">
                 <NavLink to="/" end>Anasayfa</NavLink>
                 <NavLink to="/notlar">Notlarım 🔒</NavLink>
-                {/* Menüde admin bağlantısını sadece adminlere göster (sadece görüntü; asıl koruma API'de) */}
+                {/* Admin bağlantısı sadece adminlere görünür. Bu yalnızca menüyü sadeleştirir, koruma değildir:
+                    biri adresi elle yazsa bile raporu vermeyecek olan API'dir. */}
                 {adminMi && <NavLink to="/admin">Admin raporu 👑</NavLink>}
                 <span className="bosluk" />
                 {kullanici ? (

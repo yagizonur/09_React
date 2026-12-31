@@ -1,19 +1,29 @@
 /**
- * AgirListe — useMemo ile ağır bir hesabı önbelleğe almak
+ * AgirListe — useMemo ile ağır bir hesabın sonucunu saklamak
  *
- * DENEY
- *   1) "useMemo kullan" kutusunu KAPATIN. "Temayı değiştir" butonuna art arda basın.
- *      F12 → Console: her basışta "Filtre hesaplandı" yazar. Tema ile filtrenin ilgisi yok!
- *   2) Kutuyu AÇIN, tekrar temaya basın. Konsol sessiz kalır; sadece arama değişince hesaplanır.
+ * GERÇEK HAYATTAN
+ *   Muhasebeci yıllık hesabı saatlerce uğraşıp çıkardı ve dosyaladı. Büronun duvarı boyandı
+ *   diye hesabı baştan yapmaz; rakamlar aynıysa dosyadaki sonucu verir.
+ *     Duvarın rengi → koyuTema     Rakamlar → arama     Dosya → useMemo
  *
- * NEDEN?
- *   Tema state'i değişince component baştan çalışır. useMemo olmadan filtre de baştan yapılır.
- *   useMemo, bağımlılıkları ([arama]) değişmediyse bir önceki sonucu geri verir.
+ * DENEY (önce F12 → Console'u açın)
+ *   1) "useMemo kullan" kutusunu KAPATIN, "Temayı değiştir"e art arda basın.
+ *      Her basışta "Filtre hesaplandı" yazar ve buton geç tepki verir.
+ *   2) Kutuyu AÇIN, temayı yine değiştirin. Konsol sessiz kalır, renk hemen değişir.
+ *   (Geliştirme sırasında StrictMode yüzünden mesaj ikişer kez görünebilir.)
+ *
+ * KODDA
+ *   useMemo önce dizideki değerlere bakar: arama değişti mi?
+ *     hayır → hesabı hiç yapmaz, sakladığı sonucu verir
+ *     evet  → yeniden hesaplar ve yeni sonucu saklar
  */
 
 import { useState, useMemo } from "react";
 
-// 20.000 sahte ürün. Component DIŞINDA bir kez oluşturulur (her çizimde değil).
+// 20.000 sahte ürün: { id: 1, ad: "Ürün 1" }, { id: 2, ad: "Ürün 2" } ...
+// Component'in DIŞINDA olduğu için bir kez oluşturulur, her çizimde değil.
+// Array.from({ length: n }, fn): n elemanlı dizi yapar. fn'in ikinci parametresi (i) sıra numarasıdır;
+// "_" ise "ilk parametreyi kullanmıyorum" demenin yaygın yoludur.
 const URUNLER = Array.from({ length: 20000 }, (_, i) => ({ id: i + 1, ad: `Ürün ${i + 1}` }));
 
 // Bilerek yavaşlatılmış filtre (gerçek hayatta ağır bir hesap gibi düşünün)
@@ -29,7 +39,10 @@ function AgirListe() {
     const [koyuTema, setKoyuTema] = useState(false);
     const [memoAcik, setMemoAcik] = useState(true);
 
-    // Hook kuralı: useMemo'yu if içinde çağıramayız. Bu yüzden ikisini de her zaman çağırıp birini seçiyoruz.
+    // Hook'lar if içinde çağrılamaz. Bu yüzden useMemo'yu HER ZAMAN çağırıyor, kapalıysa null döndürüyoruz.
+    // Alt satırda: kutu açıksa saklanan sonucu al, kapalıysa filtreyi doğrudan çalıştır.
+    // (memoAcik yalnızca bu deney için var. Normalde tek satır yeter:
+    //  const sonuc = useMemo(() => filtrele(liste, arama), [liste, arama]); )
     const memoluSonuc = useMemo(() => (memoAcik ? yavasFiltrele(URUNLER, arama) : null), [arama, memoAcik]);
     const sonuc = memoAcik ? memoluSonuc : yavasFiltrele(URUNLER, arama);
 

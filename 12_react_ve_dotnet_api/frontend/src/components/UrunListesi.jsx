@@ -1,8 +1,15 @@
-/* 
- ÜrünListesi - ürünleri tablo olarak gösterir. 
+/*
+ UrunListesi - ürünleri tablo olarak gösterir.
 
- Kendi state'i yok: listeyi ve olay fonksiyonlarını App'ten props ile alır. 
- Düzenle / Sil'e basılınca App'e haber verir(onDuzenle, onSil)
+ GERÇEK HAYATTAN
+   Mağazadaki ürün kataloğu. Ürünleri gösterir ama kendisi ürün silemez;
+   istediğini işaretlersin, işlemi görevli yapar.
+
+ KODDA
+   Kendi state'i yok; ihtiyacı olan her şey App'ten props ile gelir:
+     urunler    -> gösterilecek ürünler (arama App'te uygulanmış olarak gelir)
+     onDuzenle  -> "Düzenle"ye basılınca çağrılacak fonksiyon
+     onSil      -> "Sil"e basılınca çağrılacak fonksiyon   (Proje 5'teki SilButonu gibi)
 */
 
 function UrunListesi({urunler, onDuzenle, onSil}){
@@ -25,7 +32,8 @@ function UrunListesi({urunler, onDuzenle, onSil}){
                     <td><span className="rozet">{u.kategori}</span></td>
                     <td>{u.fiyat.toLocaleString("tr-TR")} ₺</td>
                     <td>
-                        {/* Koşullu className: stok bittiyse kırmızı, 5 ve altındaysa normal, fazlaysa yeşil*/}
+                        {/* İç içe ternary, soldan sağa okunur:
+                            stok 0 mı? → kırmızı.  Değilse 5 veya az mı? → normal renk.  O da değilse → yeşil. */}
                         <span className={u.stok === 0 ? "rozet kirmizi" : u.stok <= 5 ? "rozet" : "rozet yesil"}>
                             {u.stok === 0 ? "Tükendi" : `${u.stok} adet`}
                         </span>

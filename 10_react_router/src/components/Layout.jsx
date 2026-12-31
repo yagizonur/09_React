@@ -1,15 +1,20 @@
 /**
  * Layout — tüm sayfaların ortak çerçevesi (MVC'deki _Layout.cshtml)
  *
- * <NavLink> bulunduğumuz sayfanın bağlantısına otomatik "active" sınıfı ekler.
- * index.css'teki ".menu a.active" kuralı onu renklendirir.
+ * GERÇEK HAYATTAN
+ *   Binanın koridoru: yön tabelaları her yerde aynıdır, sadece girdiğin oda değişir.
+ *     Yön tabelaları        → menü (<NavLink>)
+ *     "Şu an buradasınız"   → aktif sayfanın bağlantısı renkli görünür
+ *     Açtığın oda           → <Outlet />
  *
- * <Outlet /> → App.jsx'te bu Layout'un İÇİNE yazılmış rotalardan hangisi eşleştiyse o buraya çizilir.
- *              (MVC'deki @RenderBody())
+ * KODDA
+ *   <Outlet />  "o anki sayfa buraya gelecek" demektir. Adres /urunler ise Urunler,
+ *               /hakkinda ise Hakkinda çizilir. Eşleşmeler App.jsx'te yazılıdır.
+ *   <NavLink>   bulunduğumuz sayfanın bağlantısına kendiliğinden "active" sınıfını ekler.
  *
- * NEDEN <a href> DEĞİL DE <Link to>?
- *   <a href="/urunler"> → tarayıcı sayfayı sunucudan BAŞTAN ister, tüm state'ler sıfırlanır.
- *   <Link to="/urunler"> → sadece adres çubuğu değişir, React ilgili component'i çizer. Anında.
+ * NEDEN <a href> DEĞİL?
+ *   <a href="/urunler">   → sokağa çıkıp yeniden girmek: sayfa baştan yüklenir, state'ler sıfırlanır
+ *   <Link to="/urunler">  → koridordan yan odaya geçmek: hızlıdır, state'ler durur
  */
 
 import { NavLink, Outlet, Link } from "react-router";
@@ -24,7 +29,8 @@ function Layout({ kullanici, onCikis }) {
             </header>
 
             <nav className="menu">
-                {/* end: sadece tam olarak "/" adresindeyken aktif olsun ("/urunler"de değil) */}
+                {/* end: adres tam olarak "/" ise aktif say. NavLink normalde alt adreslerde de aktif olur
+                    (/urunler/3'teyken "Ürünler" gibi). "end" bu davranışı kapatır. */}
                 <NavLink to="/" end>Anasayfa</NavLink>
                 <NavLink to="/urunler">Ürünler</NavLink>
                 <NavLink to="/hakkinda">Hakkında</NavLink>

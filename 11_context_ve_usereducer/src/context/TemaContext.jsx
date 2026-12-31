@@ -1,13 +1,16 @@
 /**
  * TemaContext — En basit Context örneği (useState + Provider)
  *
- * 3 ADIM
- *   1) createContext()            → kanalı oluştur
- *   2) <TemaContext.Provider>     → değeri yayınla (TemaProvider component'i bunu yapıyor)
- *   3) useContext(TemaContext)    → değeri dinle (useTema hook'u bunu kolaylaştırıyor)
+ * BANKADA                                   KODDA
+ *   1) Duvara bir ekran asılır              const TemaContext = createContext(null)
+ *   2) Ekrana bilgi yazılır                 <TemaContext.Provider value={deger}>  (TemaProvider yapıyor)
+ *   3) İsteyen ekrana bakar                 useContext(TemaContext)               (useTema yapıyor)
  *
- * useTema() custom hook'u (Proje 9) sayesinde diğer dosyalar TemaContext'i hiç import etmez,
- * sadece useTema() çağırır. Provider dışında kullanılırsa anlaşılır bir hata verir.
+ * Ekran sadece şubenin içinden görünür: useTema() da ancak <TemaProvider> içinde çalışır.
+ *
+ * NEDEN useTema()?
+ *   Bu custom hook (Proje 9) olmasaydı her dosyada hem useContext'i hem TemaContext'i import
+ *   etmemiz gerekirdi. Ayrıca Provider dışında kullanılırsa sorunu açıkça söyleyen bir hata veriyor.
  */
 
 import { createContext, useContext, useState, useEffect } from "react";
@@ -17,7 +20,8 @@ const TemaContext = createContext(null);
 export function TemaProvider({ children }) {
     const [koyu, setKoyu] = useState(false);
 
-    // Tema değişince <body>'ye sınıf ekle/kaldır (index.css'te body.koyu kuralları var).
+    // <body> React'in çizdiği alanın dışındadır; ona dokunmak yan etkidir, bu yüzden useEffect (Proje 8).
+    // toggle("koyu", koyu): koyu true ise sınıfı ekler, false ise kaldırır. Renkler index.css'te.
     useEffect(() => {
         document.body.classList.toggle("koyu", koyu);
     }, [koyu]);

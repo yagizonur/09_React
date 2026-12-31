@@ -2,41 +2,40 @@
  * PROJE 3 — Props
  *
  * ═══════════════════════════════════════════════════════════════════
- *  PROBLEM
+ *  GERÇEK HAYATTAN: KAHVECİDE BARDAĞA YAZILAN İSİM
  * ═══════════════════════════════════════════════════════════════════
- *  Proje 2'deki Kartvizit hep aynı kişiyi gösteriyordu. 20 farklı kişi için
- *  20 ayrı component mi yazacağız? Hayır. Aynı component'e farklı VERİ göndeririz.
+ *  Kahveci her müşteri için yeni bir bardak tasarlamaz. Bardak hep aynıdır;
+ *  üzerine yazılan değişir: "Fatih, büyük boy", "Onur, küçük boy".
+ *
+ *    Bardak                → component   (bir kez tasarlanır)
+ *    Üzerine yazılanlar    → props       (her kullanımda farklı)
+ *    Yazan kasiyer         → üst component (App)
+ *
+ *  Proje 2'deki Kartvizit'in üzerinde hep aynı isim basılıydı. Şimdi ismi dışarıdan yazacağız.
  *
  * ═══════════════════════════════════════════════════════════════════
- *  PROPS NEDİR?
+ *  KODDA
  * ═══════════════════════════════════════════════════════════════════
- *  Props (properties), üst component'ten alt component'e veri göndermenin yoludur.
- *  Bir fonksiyona parametre geçmekle aynı fikirdir. Component bir fonksiyonsa,
- *  props da onun parametreleridir.
- *
  *  GÖNDERMEK (üst component'te) — HTML attribute gibi yazılır:
  *    <UrunKarti ad="Kalem" fiyat={10} stokta={true} />
- *      - Metin  → tırnak ile:       ad="Kalem"
- *      - Diğer her şey → { } ile:   fiyat={10}  stokta={true}  liste={[1, 2]}  kisi={{ ad: "Ali" }}
- *        (fiyat="10" yazarsan sayı değil METİN gider!)
+ *      Metin           → tırnakla:  ad="Kalem"
+ *      Diğer her şey   → { } ile:   fiyat={10}  stokta={true}  liste={[1, 2]}
+ *      (fiyat="10" yazarsan sayı değil METİN gider: "10" + 5 = "105" olur!)
  *
- *  ALMAK (alt component'te) — tek bir nesne olarak gelir:
- *    function UrunKarti(props)               → props.ad, props.fiyat
- *    function UrunKarti({ ad, fiyat })       → destructuring ile, STANDART yol
+ *  ALMAK (alt component'te) — hepsi tek bir nesne içinde gelir:
+ *    function UrunKarti(props)            → props.ad, props.fiyat
+ *    function UrunKarti({ ad, fiyat })    → nesneyi baştan parçalayarak, STANDART yol
  *
  * ═══════════════════════════════════════════════════════════════════
  *  EN ÖNEMLİ KURAL: PROPS SADECE OKUNUR
  * ═══════════════════════════════════════════════════════════════════
- *  Alt component, aldığı props'u DEĞİŞTİREMEZ. Veri TEK YÖNDE akar: yukarıdan aşağı.
- *  Bir değerin değişmesi gerekiyorsa o değer props değil STATE olmalıdır (Proje 3).
- *
- *  Bu kural sayesinde "bu veri nereden geldi, kim değiştirdi?" sorusunun cevabı hep bellidir:
- *  veriyi kim gönderdiyse o değiştirir.
+ *  Barista bardaktaki ismi okur ama silip değiştirmez. İsim yanlışsa kasiyer düzeltir.
+ *  Alt component de props'u DEĞİŞTİREMEZ; veri yukarıdan aşağı, TEK YÖNDE akar.
+ *  Zamanla değişmesi gereken değer STATE'te tutulur (Proje 4).
  *
  * C# BENZETMESİ
  *   <UrunKarti ad="Kalem" fiyat={10} />  ≈  new UrunKarti(ad: "Kalem", fiyat: 10)
- *   Props ≈ constructor parametreleri / readonly property'ler
- *   Farkı: C#'ta parametre sırası önemli; props'ta isimle gönderildiği için sıra önemsiz.
+ *   Props her zaman İSİMLE gönderilir; yazılış sırası önemli değildir.
  */
 
 import Selamla from "./components/Selamla";
@@ -57,8 +56,8 @@ function App(){
       <section className="ornek">
         <h2>1. Aynı component, farklı veri</h2>
         {/*
-        Aynı Selamla component'i, her seferinde farklı props ile.
-        Kod bir kez yazıldı; .çıktı gönderilen veriye göre değişiyor.
+        Aynı bardak, üzerinde farklı isimler: Selamla her seferinde farklı props ile çağrılıyor.
+        Kod bir kez yazıldı; ekrana çıkan sonuç gönderilen veriye göre değişiyor.
         */}
         <Selamla isim="Fatih" yas={21} />
         <Selamla isim="Ercan" yas={49} />
@@ -81,7 +80,7 @@ function App(){
             <h2>3. children</h2>
             <div>
               {/* Kutu ile </Kutu> arasında yazılan her şey Kutu'ya "children" adlı özel prop olarak gider.
-              Kutu içeriği bilmez; sadece çerçeveyi çizer ve ne verildiyse onu koyar. */}
+              Kutu içeriğin ne olduğunu bilmez; çerçeveyi çizer, içine ne verildiyse onu koyar. */}
               <Kutu baslik="Duyuru">
               <p>Yarın ders yok.</p>
               </Kutu>

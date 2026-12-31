@@ -1,9 +1,14 @@
 /**
- * Notlar — Korumalı API ile CRUD
+ * Notlar — Korumalı bir API ile listeleme, ekleme ve silme
  *
- * Dikkat: Hiçbir istekte token'dan bahsetmiyoruz. api.get("/notlar") yazmamız yeterli;
- * istek interceptor'u başlığı kendisi ekliyor. Kullanıcı Id'si de göndermiyoruz;
- * API, kimin istediğini token'dan okuyor ve sadece onun notlarını döndürüyor.
+ * GERÇEK HAYATTAN
+ *   Dolap odasına girince görevli kartınıza bakar ve sizin dolabınızı açar.
+ *   "Ben 5 numarayım" demeniz gerekmez; deseniz de dikkate alınmaz.
+ *
+ * KODDA
+ *   Bu dosyada token'dan hiç söz edilmiyor, kullanıcı Id'si de gönderilmiyor:
+ *   • Token'ı her isteğe istek interceptor'u ekliyor (api/istemci.js).
+ *   • Kimin notlarının isteneceğini API token'dan okuyor (NotlarController.cs).
  */
 
 import { useState, useEffect } from "react";

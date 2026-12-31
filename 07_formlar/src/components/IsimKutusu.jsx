@@ -1,13 +1,15 @@
 /**
  * IsimKutusu — controlled input'un en basit hali
  *
- * İKİ YÖNLÜ BAĞ
- *   Kullanıcı → State:  onChange ile. Kullanıcı yazınca state güncellenir.
- *   State → Kullanıcı:  value ile. State değişince input onu gösterir.
+ * GERÇEK HAYATTAN
+ *   Sen söylersin, garson deftere yazar.              → onChange  (kullanıcı → state)
+ *   Garson defterde ne varsa sana onu okur.           → value     (state → input)
+ *   Defterdeki satır silinirse okuyacak bir şey kalmaz. → "Temizle" butonu
  *
- * İkinci yönü "Temizle" butonu gösteriyor: input'a hiç dokunmadan sadece state'i
- * boşaltıyoruz (setIsim("")), input da kendiliğinden boşalıyor.
- * Düz JS'de bunun için input.value = "" yazmamız gerekirdi.
+ * KODDA
+ *   "Temizle" input'a hiç dokunmaz, sadece state'i boşaltır: setIsim("").
+ *   Input state'i gösterdiği için kendiliğinden boşalır.
+ *   Düz JS'de input'u bulup input.value = "" yazmamız gerekirdi.
  */
 
 import { useState } from "react";
@@ -19,13 +21,13 @@ function IsimKutusu(){
         <div>
             <input 
             value={isim}                            // 1. Input, state'teki değeri gösterir.
-            onChange={e => setIsim(e.target.value)} // 2ç Yazılınca state güncellenir.
+            onChange={e => setIsim(e.target.value)} // 2. Yazılınca state güncellenir.
             placeholder="Adınız..."
             />
             {/* 3. State değiştiği için bu satır her tuşta anında güncellenir. */}
             <p>Merhaba <strong>{isim}</strong></p>
 
-            {/* State'i koddan değiştirince input da değişir(ters yön) */}
+            {/* Ters yön: input'a dokunmadan state'i boşaltıyoruz, input da boşalıyor */}
             <button onClick={() => setIsim("")}>Temizle</button>
         </div>
     );

@@ -7,4 +7,5 @@ export const URUNLER = [
     { id: 6, ad: "Bluetooth Hoparlör", fiyat: 999, emoji: "🔊" },
 ];
 
+// Sayıyı Türk lirası biçiminde yazar: 1299 → "₺1.299,00"
 export const tl = (sayi) => sayi.toLocaleString("tr-TR", { style: "currency", currency: "TRY" });

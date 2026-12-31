@@ -1,19 +1,22 @@
 /**
  * SekmeBasligi — bağımlılık dizisi: [sayi]
  *
- * Tarayıcı sekmesinin başlığı (document.title) React'in çizdiği sayfanın bir parçası değildir;
- * React'in DIŞINDA kalır. Onu değiştirmek bir "yan etki"dir, bu yüzden useEffect içinde yapılır.
+ * GERÇEK HAYATTAN
+ *   Kapıdaki tahtada "3 boş masa" yazar. Garson tahtayı her dakika silip yeniden yazmaz;
+ *   boş masa sayısı DEĞİŞİNCE düzeltir.
+ *     Boş masa sayısı → sayi     Kapıdaki tahta → sekme başlığı (document.title)
  *
- * BAĞIMLILIK DİZİSİ NASIL ÇALIŞIR?
- *   React her çizimden sonra dizideki değerlere bakar ve bir öncekiyle karşılaştırır:
- *     [sayi] önceki çizimde 2, şimdi 3  → değişmiş  → effect'i ÇALIŞTIR
- *     [sayi] önceki çizimde 3, şimdi 3  → aynı      → effect'i ATLA
+ * KODDA
+ *   React her çizimden sonra dizideki değeri bir öncekiyle karşılaştırır:
+ *     önce 2, şimdi 3  → değişmiş → effect'i ÇALIŞTIR
+ *     önce 3, şimdi 3  → aynı     → effect'i ATLA
+ *   Dizi boşsa ([]) değişecek bir şey yoktur; effect bir kez çalışır.
  *
- *   [] boş dizide karşılaştırılacak bir şey olmadığı için hiçbir zaman "değişmiş" olmaz;
- *   bu yüzden effect sadece ilk çizimde bir kez çalışır.
+ *   Sekme başlığı React'in çizdiği alanın dışındadır (restoranın kapısı gibi),
+ *   bu yüzden useEffect içinde değiştirilir.
  *
- * KURAL: Effect'in içinde kullandığın ve değişebilen her değeri (state, props) diziye yaz.
- *   Burada effect "sayi"yı kullanıyor → [sayi]
+ * KURAL: Effect'in içinde kullandığın, değişebilen her değeri diziye yaz.
+ *   [sayi] yerine [] yazsaydın başlık hep "0 kez tıklandı" olarak kalırdı.
  */
 import { useState, useEffect } from "react";
 

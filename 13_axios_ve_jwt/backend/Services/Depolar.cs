@@ -5,6 +5,9 @@ namespace AuthApi.Services;
 
 // Bu derste konu JWT olduğu için veritabanı kullanmıyoruz; veriler bellekte tutulur.
 // API yeniden başlatılınca notlar sıfırlanır. (Veritabanı için Proje 12'ye ve E-Ticaret projesine bakın.)
+//
+// Aynı anda birden fazla istek gelebilir. NotDeposu'ndaki ConcurrentDictionary ve Interlocked,
+// iki istek aynı anda not eklerse verilerin karışmasını ve aynı Id'nin iki kez verilmesini önler.
 
 public class KullaniciDeposu
 {
@@ -35,7 +38,8 @@ public class NotDeposu
         return not;
     }
 
-    // Sadece notun SAHİBİ silebilir. Başkasının not numarasını bilse bile silemez.
+    // Sadece notun SAHİBİ silebilir. Üç koşul sırayla kontrol edilir, biri tutmazsa false döner:
+    //   not var mı?  →  bu kullanıcının mı?  →  silinebildi mi?
     public bool Sil(int kullaniciId, int notId) =>
         _notlar.TryGetValue(notId, out var not) && not.KullaniciId == kullaniciId && _notlar.TryRemove(notId, out _);
 }

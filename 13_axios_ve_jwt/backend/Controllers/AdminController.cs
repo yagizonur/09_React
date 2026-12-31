@@ -3,9 +3,13 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace AuthApi.Controllers;
 
-// Roles = "admin" → token geçerli olsa bile içinde role=admin claim'i yoksa 403 Forbidden döner.
-//   401 Unauthorized → "Seni tanımıyorum" (token yok / geçersiz / süresi dolmuş)
-//   403 Forbidden    → "Seni tanıyorum ama buraya yetkin yok"
+// GERÇEK HAYATTAN: Yönetim katının kapısı. Ziyaretçi kartınız geçerli olsa bile
+// üzerinde "yönetici" yazmıyorsa kapı açılmaz.
+//
+// Roles = "admin" → sadece giriş yapmış olmak yetmez, token'da rolün "admin" olması da gerekir.
+// İki hata kodunu karıştırmayın:
+//   401 Unauthorized → "Kartınız yok veya geçersiz" (token yok / geçersiz / süresi dolmuş)
+//   403 Forbidden    → "Kartınız geçerli ama bu kata yetkiniz yok" (token geçerli, rol admin değil)
 [Authorize(Roles = "admin")]
 [ApiController]
 [Route("api/admin")]

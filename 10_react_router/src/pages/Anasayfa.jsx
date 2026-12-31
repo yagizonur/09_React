@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 
-// Sayfalar da normal component'tir. Sadece pages/ klasöründe durmaları bir düzen alışkanlığıdır.
+// Sayfalar da normal component'tir; React için bir farkları yok.
+// Rotalarda kullanılanları pages/ klasörüne koymak sadece düzen içindir.
 function Anasayfa() {
     return (
         <>

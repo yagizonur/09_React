@@ -10,4 +10,5 @@ export const URUNLER = [
 
 export const KATEGORILER = ["telefon", "bilgisayar", "ev"];
 
+// Sayıyı Türk lirası biçiminde yazar: 54999 → "₺54.999,00"
 export const tl = (sayi) => sayi.toLocaleString("tr-TR", { style: "currency", currency: "TRY" });

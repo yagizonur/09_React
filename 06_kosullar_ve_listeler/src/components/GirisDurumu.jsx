@@ -1,21 +1,19 @@
 /**
  * GirisDurumu — koşullu gösterimin iki yolu
  *
- *  TERNARY  ( kosul ? A : B )
- *    İki seçenek var ve biri MUTLAKA gösterilecekse.
- *    Örnek: giriş yaptıysa "Hoş geldiniz", yapmadıysa "Lütfen giriş yapın".
- *    if-else'in JSX'teki karşılığı.
+ * GERÇEK HAYATTAN
+ *   Vestiyerin kapısındaki tabela: ya "AÇIK" ya "KAPALI" yazar, boş kalmaz.   → ternary
+ *   "Unutulan eşya var" notu: varsa asılır, yoksa hiç asılmaz.                → &&
  *
- *  VE OPERATÖRÜ  ( kosul && A )
- *    Ya göster ya da hiçbir şey gösterme.
- *    Örnek: bildirim varsa rozet göster, yoksa hiçbir şey.
+ * KODDA
+ *   girisYapti ? <h3>Hoş geldiniz</h3> : <p>Lütfen giriş yapın</p>    → biri mutlaka görünür
+ *   bildirimSayisi > 0 && <p>...</p>                                  → ya görünür ya görünmez
  *
- *    NASIL ÇALIŞIR? JavaScript'te "a && b":
- *      a yanlışsa (false, 0, "", null) → a'yı döndürür
- *      a doğruysa                      → b'yi döndürür
- *    React false, null ve undefined'ı ekrana basmaz, ama 0'ı BASAR.
- *    İşte && tuzağının sebebi bu: bildirimSayisi && ... yazarsan, sayı 0 iken ekrana "0" çıkar.
- *    Bu yüzden solda her zaman gerçek bir true/false olsun: bildirimSayisi > 0 && ...
+ * && TUZAĞI
+ *   JavaScript'te "a && b": a yanlış sayılırsa (false, 0, "", null) sonuç a'nın KENDİSİDİR.
+ *   React false ve null'ı ekrana basmaz ama 0'ı BASAR:
+ *     bildirimSayisi && ...       sayı 0 iken sonuç 0     → ekranda "0" görünür   ✗
+ *     bildirimSayisi > 0 && ...   sayı 0 iken sonuç false → ekranda bir şey yok   ✓
  */
 
 import { useState } from "react";
@@ -32,7 +30,7 @@ function GirisDurumu(){
             </button>
             <button onClick={() => setBildirimSayisi(bildirimSayisi + 1)}>Bildirim gönder</button>
 
-            {/* Ternary iki seçenekten biri mutlaka gösterilir */}
+            {/* Ternary: iki seçenekten biri mutlaka gösterilir */}
             {girisYapti ? <h3>Hoş geldiniz 🎉</h3> : <p>Lütfen giriş yapın.</p>}
 
             {bildirimSayisi > 0 && <p className="rozet yesil">{bildirimSayisi} yeni bildirim</p>}

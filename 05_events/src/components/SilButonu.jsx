@@ -1,28 +1,22 @@
 /**
  * SilButonu — alt component'ten üst component'e haber vermek
  *
- * PROBLEM
- *   Veri props ile sadece YUKARIDAN AŞAĞI akar. SilButonu, App'teki "mesaj" state'ini
- *   doğrudan değiştiremez; o state App'e aittir.
+ * GERÇEK HAYATTAN
+ *   Zile basan kişi kapıyı kendisi açamaz; sadece "geldim" der. Kapıyı ev sahibi açar.
+ *   Zil de içeride ne olacağını bilmez. Bu yüzden aynı zil her eve takılabilir.
  *
- * ÇÖZÜM
- *   App, SilButonu'na bir FONKSİYON gönderir (onSil prop'u).
- *   SilButonu tıklanınca o fonksiyonu çağırır. Fonksiyon App'in içinde tanımlı olduğu için
- *   App'in state'ini değiştirebilir.
+ *     Zil          → SilButonu
+ *     Ev sahibi    → App ("mesaj" state'i onundur)
+ *     Zilin kablosu → onSil prop'u
  *
- *   App:        <SilButonu onSil={handleSil} />         → "Bir şey olursa bunu çağır"
- *   SilButonu:  <button onClick={onSil}>                → Tıklanınca App'in fonksiyonu çalışır
+ * KODDA
+ *   App:        <SilButonu onSil={handleSil} />    → "Basılırsa benim handleSil'imi çağır"
+ *   SilButonu:  <button onClick={onSil}>           → Basılınca App'in fonksiyonu çalışır
  *
- * NEDEN BÖYLE?
- *   SilButonu neyin silineceğini, silince ne olacağını bilmek zorunda değil.
- *   Sadece "bana basıldı" diye haber veriyor. Bu sayede aynı buton her yerde kullanılabilir:
- *   ürün silmek, görev silmek, yorum silmek... Kararı hep üst component veriyor.
+ *   handleSil App'in içinde yazıldığı için App'in state'ini değiştirebilir.
+ *   Aynı buton ürün, görev veya yorum silmek için kullanılabilir; kararı hep üst component verir.
  *
- * C# BENZETMESİ
- *   SilButonu'nun bir "Sil" event'i var; App bu event'e abone oluyor (onSil={handleSil}).
- *
- * Props:
- *   onSil — tıklanınca çağrılacak fonksiyon (App.jsx'ten geliyor)
+ * C# BENZETMESİ: SilButonu'nun "Sil" event'i var, App ona abone oluyor.
  */
 
 function SilButonu({onSil}) {

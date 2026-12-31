@@ -2,43 +2,44 @@
  * PROJE 13 — Axios Interceptor ve JWT ile Giriş
  *
  * ═══════════════════════════════════════════════════════════════════
- *  PROBLEM: "BEN KİMİM?" BİLGİSİNİ API'YE NASIL KANITLARIM?
+ *  GERÇEK HAYATTAN: İŞ MERKEZİNDE ZİYARETÇİ KARTI
  * ═══════════════════════════════════════════════════════════════════
- *  Proje 10'daki giriş sahteydi: sadece bir isim yazıyorduk ve sayfa yenilenince kayboluyordu.
- *  Proje 12'deki API ise herkese açıktı: kim istek atarsa ürün silebiliyordu.
+ *  Danışmada kimliğinizi bir kez gösterir, kart alırsınız. Sonra her kapıda kartı okutursunuz.
  *
- *  İstediğimiz:
- *    • Kullanıcı adı + şifre SUNUCUDA kontrol edilsin.
- *    • Sunucu bazı adresleri sadece giriş yapanlara, bazılarını sadece adminlere açsın.
- *    • Sayfa yenilense de oturum devam etsin.
+ *    Kimlik göstermek             → kullanıcı adı + şifre
+ *    Ziyaretçi kartı              → token (JWT)
+ *    Kartı cebinizde taşımak      → localStorage
+ *    Kartı kapıya okutmak         → Authorization: Bearer <token>
+ *    "Kartınız geçersiz"          → 401
+ *    "Bu kata yetkiniz yok"       → 403
+ *    Kartı geri vermek            → çıkış yapmak
+ *
+ *  Proje 10'daki giriş sahteydi: isim yazmak yetiyordu. Proje 12'deki API ise herkese açıktı,
+ *  isteyen ürün silebiliyordu. Şimdi kimliği ve yetkiyi SUNUCU kontrol ediyor.
  *
  * ═══════════════════════════════════════════════════════════════════
- *  ÇÖZÜM: JWT + Axios Interceptor + AuthContext
+ *  KODDA: REACT TARAFINDAKİ 3 PARÇA
  * ═══════════════════════════════════════════════════════════════════
- *  backend/Program.cs'teki akış şemasını okuyun. React tarafında 3 parça var:
+ *  (Önce backend/Program.cs'in başını okuyun: JWT nedir, nasıl gidip gelir?)
  *
- *  1) api/istemci.js — Axios Interceptor
- *       İSTEK interceptor'u: her isteğe otomatik "Authorization: Bearer <token>" ekler.
- *       CEVAP interceptor'u: 401 gelirse (token süresi doldu) kullanıcıyı otomatik çıkış yaptırır.
- *       → Component'lerin hiçbiri token ile uğraşmaz.
- *
- *  2) context/AuthContext.jsx — Global kullanıcı bilgisi (Proje 11)
- *       giris(), cikis(), kullanici, yukleniyor
- *       Sayfa açılınca localStorage'da token varsa /api/auth/ben ile hâlâ geçerli mi diye sorar.
- *
- *  3) components/KorumaliRota.jsx — Rota koruması (Proje 10) + ROL kontrolü
+ *  1) api/istemci.js — kartı her kapıda sizin yerinize okutan yardımcı
+ *       Her isteğe token'ı kendisi ekler; 401 gelirse oturumu kapatır.
+ *  2) context/AuthContext.jsx — "içerideki kişi kim?" bilgisi (Context, Proje 11)
+ *       Sayfa yenilenince cebinizdeki kartın hâlâ geçerli olup olmadığını sunucuya sorar.
+ *  3) components/KorumaliRota.jsx — sayfaların kapısı (Proje 10) + rol kontrolü
  *       <KorumaliRota rol="admin"> → admin değilse /yetkisiz sayfasına
  *
  * DENEYLER
- *   • "ayse / Ayse123." ile girin → Admin raporu menüsüne tıklayın → /yetkisiz
+ *   • "ayse / Ayse123." ile girin, adres çubuğuna elle /admin yazın → sayfa yenilenir, /yetkisiz açılır
  *   • F12 → Network → bir isteğe tıklayın → Request Headers'ta Authorization satırını görün
  *   • F12 → Application → Local Storage → token'ı kopyalayıp https://jwt.io'ya yapıştırın
- *   • Token'ın bir harfini değiştirin ve sayfayı yenileyin → API 401 verir → otomatik çıkış
+ *   • Token'ın ortasından bir harf değiştirip sayfayı yenileyin → API 401 verir → otomatik çıkış
  *
  * GÜVENLİK NOTU
- *   localStorage'daki token'ı sayfadaki her JavaScript okuyabilir (XSS riski). Ders için basit
- *   olduğu için kullanıyoruz. Bankacılık gibi kritik sistemlerde HttpOnly çerez tercih edilir.
- *   React'teki rol kontrolü sadece ARAYÜZ içindir; asıl koruma API'deki [Authorize]'dır.
+ *   Kartınızı masada bırakırsanız başkası alıp kullanabilir. localStorage'daki token'ı da sayfada
+ *   çalışan her JavaScript okuyabilir; biri sayfaya kötü niyetli kod sokarsa (XSS) token'ı çalabilir.
+ *   Ders için basit olduğu için kullanıyoruz; kritik sistemlerde HttpOnly çerez tercih edilir.
+ *   React'teki rol kontrolü sadece EKRAN içindir; asıl koruma API'deki [Authorize]'dır.
  */
 
 import { Routes, Route } from "react-router";
@@ -58,12 +59,12 @@ function App() {
         <Route path="giris" element={<Giris />} />
         <Route path="yetkisiz" element={<Yetkisiz />} />
 
-        {/* Giriş yapmış herkes */}
+        {/* Giriş yapmış herkes görebilir (rol verilmedi) */}
         <Route element={<KorumaliRota />}>
           <Route path="notlar" element={<Notlar />} />
         </Route>
 
-        {/* Sadece admin rolü */}
+        {/* Sadece rolü "admin" olanlar görebilir */}
         <Route element={<KorumaliRota rol="admin" />}>
           <Route path="admin" element={<AdminRaporu />} />
         </Route>

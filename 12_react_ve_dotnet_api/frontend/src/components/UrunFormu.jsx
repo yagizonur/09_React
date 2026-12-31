@@ -1,10 +1,19 @@
 /**
- UrunFormu - hem yeni ürün eklemek hem de var olanı düzenlemek için tek form 
-
- Tek bir state nesnesi bütün alanları tutar. Her input'un name'i state'teki alanın adıyla aynı;
- böylece dört input için tek bir handleChange yeterli: [e.target.name]: e.target.value
-
- düzenlenen prop'u doluysa form o ürünün bilgileriyle başlar, boşsa boş başlar.
+ * UrunFormu - hem yeni ürün eklemek hem de var olanı düzenlemek için tek form
+ *
+ * GERÇEK HAYATTAN
+ *   Mağazadaki ürün kartı. Yeni ürün için boş kart alınır; düzeltme için eski kart
+ *   dolu haliyle açılır. Kartta dört kutu vardır ve her kutunun ÜZERİNDE adı yazar.
+ *
+ * KODDA
+ *   duzenlenen doluysa form o ürünün bilgileriyle, null ise boş açılır.
+ *
+ *   Proje 7'de her input için ayrı state yazmıştık. Burada kartın tamamı tek nesne:
+ *     form = { ad: "", kategori: "", fiyat: "", stok: "" }
+ *
+ *   Kutunun üzerindeki ad, input'un name'idir. handleChange hangi alanın değişeceğini oradan anlar:
+ *     { ...form, [e.target.name]: e.target.value }  →  { ...form, kategori: "Kırtasiye" }
+ *   Köşeli parantez "alan adı olarak bu değişkenin DEĞERİNİ kullan" demektir.
  */
 
 import { useState } from "react";
@@ -21,8 +30,8 @@ function UrunFormu ({duzenlenen, onKaydet, onVazgec}){
     }
 
     async function handleSubmit(e) {
-        e.preventDefault(); // Sayfanın değişiklikte yenilenmesini engeller.
-        setKaydediliyor(true);
+        e.preventDefault(); // Form gönderilince sayfanın yenilenmesini engeller.
+        setKaydediliyor(true); // Cevap gelene kadar buton pasif: art arda basılıp iki kez kaydedilmesin.
 
         try{
             // Input'lar her zaman metin verir; sayı alanlarını Number ile çeviriyoruz.
@@ -46,6 +55,7 @@ function UrunFormu ({duzenlenen, onKaydet, onVazgec}){
             <button type="submit" disabled={kaydediliyor}>
                 {kaydediliyor ? "Kaydediliyor..." : duzenlenen ? "Güncelle" : "Ekle"}
             </button>
+            {/* type="button": bu buton formu GÖNDERMEZ. Yazılmazsa form içindeki buton "submit" sayılır. */}
             {duzenlenen && <button type="button" onClick={onVazgec}>Vazgeç</button>}
 
             {hata && <p className="hata">{hata}</p>}

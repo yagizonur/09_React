@@ -1,24 +1,20 @@
 /**
  * YaziKutusu — onChange ve event nesnesi (e)
  *
- * onChange, input'un içeriği her değiştiğinde (her tuş vuruşunda) çalışır.
+ * GERÇEK HAYATTAN
+ *   Görüntülü zil: sadece "zil çaldı" demez, kapıdakinin görüntüsünü de gönderir.
+ *   onChange de sadece "bir şey yazıldı" demez; NE yazıldığını e ile gönderir.
  *
- * EVENT NESNESİ
- *   React olay fonksiyonunu çağırırken ona otomatik olarak bir nesne gönderir.
- *   Genelde "e" (event) diye adlandırılır. İçinde olayla ilgili her şey vardır:
+ * KODDA
+ *   onChange, input'un içeriği her değiştiğinde (her tuşta) çalışır.
+ *     e.target         → olayın olduğu eleman (burada <input>)
+ *     e.target.value   → input'taki güncel metin
  *
- *     e.target         → olayı tetikleyen HTML elemanı (burada <input>)
- *     e.target.value   → input'un içindeki güncel metin
- *     e.key            → basılan tuş (onKeyDown olayında; örn. "Enter")
+ *   Sen sadece parametreyi yazarsın: function yazildi(e) { ... }
+ *   Fonksiyonu çağıran ve e'yi dolduran React'tir.
  *
- *   Fonksiyonu yazarken parametre olarak e'yi tanımlaman yeterli: function yazildi(e) { ... }
- *   Çağırma işini React yapar.
- *
- * AKIŞ
- *   kullanıcı "a" yazar → onChange çalışır → e.target.value = "a" → setYazi("a")
- *   → component yeniden çizilir → ekranda "Yazdığın: a"
- *
- * C# BENZETMESİ: TextBox.TextChanged olayı; e ≈ EventArgs, e.target ≈ sender
+ * SONRA NE OLUR?
+ *   "a" yazılır → yazildi(e) çalışır → setYazi("a") → yeniden çizim → ekranda "Yazdığın: a"
  */
 import { useState } from "react";
 

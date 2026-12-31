@@ -1,17 +1,18 @@
-// ESKİ SÜRÜM (fetch ile). Proje artık api.js'deki axios sürümünü kullanıyor;
-// bu dosya hiçbir yerden import edilmiyor, karşılaştırma için duruyor.
-// Geri dönmek için içeriğini api.js'e kopyalaman yeterli.
+// KARŞILAŞTIRMA DOSYASI: api.js'in axios yerine fetch ile yazılmış hali.
+// Proje bunu KULLANMAZ, hiçbir yerden import edilmez. İki dosyayı yan yana açıp
+// axios'un bizim yerimize neler yaptığını görmek için duruyor.
+// Denemek istersen içeriğini api.js'e kopyalaman yeterli.
 //
-// Backend (ASP.NET Core Web API) ile konuşan fetch çağrıları.
-// "/api/..." istekleri vite.config.js'deki proxy ile http://localhost:5000'e gider.
+// "/api/..." istekleri vite.config.js'teki proxy ile http://localhost:5000'e gider.
 //
-// 08. projeden farkı: veri GÖNDERMEK için method, headers ve body kullanılır.
+// Proje 8'de fetch ile sadece veri OKUMUŞTUK. Veri GÖNDERMEK için üç ayar daha gerekir:
 //   method  → "POST", "PUT", "DELETE" (yazılmazsa GET)
 //   headers → sunucuya "gövdede JSON var" deriz
 //   body    → JSON.stringify(nesne): nesne metne çevrilerek gönderilir
 
 const ADRES = "/api/urunler";
 
+// Dört işlemin ortak kısmı: isteği at, hatayı kontrol et, cevabı JSON'dan çevir.
 async function istek(adres, method = "GET", veri) {
   const cevap = await fetch(adres, {
     method,
@@ -21,12 +22,16 @@ async function istek(adres, method = "GET", veri) {
 
   if (!cevap.ok) {
     // Doğrulama hatasında .NET şöyle cevap verir: { errors: { Ad: ["Ürün adı zorunludur."] } }
+    //   .catch(() => null)     → cevap JSON değilse hata verme, null say
+    //   Object.values(errors)  → sadece mesaj listelerini al: [["Ürün adı zorunludur."]]
+    //   .flat()                → iç içe dizileri tek diziye indir: ["Ürün adı zorunludur."]
+    //   .join(" ")             → mesajları aralarına boşluk koyup tek metin yap
     const hata = await cevap.json().catch(() => null);
     const mesajlar = hata?.errors ? Object.values(hata.errors).flat().join(" ") : null;
     throw new Error(mesajlar ?? `Sunucu hatası (${cevap.status})`);
   }
 
-  // Silmede sunucu 204 döner ve gövde boştur
+  // Silmede sunucu 204 döner ve gövde boştur; boş gövdede cevap.json() hata verirdi.
   return cevap.status === 204 ? null : cevap.json();
 }
 

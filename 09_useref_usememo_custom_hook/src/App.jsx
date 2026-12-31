@@ -2,52 +2,49 @@
  * PROJE 9 — useRef, useMemo ve Custom Hook
  *
  * ═══════════════════════════════════════════════════════════════════
- *  PROBLEM 1: "BU DEĞERİ HATIRLA AMA EKRANI YENİDEN ÇİZME"
+ *  GERÇEK HAYATTAN: MUHASEBE BÜROSU
  * ═══════════════════════════════════════════════════════════════════
- *  useState ile tuttuğumuz her değer değişince component yeniden çizilir (Proje 4).
- *  Ama bazen bir değeri sadece HATIRLAMAK isteriz, ekranda göstermeyiz:
- *    • setInterval'in döndürdüğü zamanlayıcı numarası (durdurmak için lazım)
- *    • Bir input kutusunun kendisi (ona odaklanmak için lazım)
- *  Bunları normal "let" değişkende tutarsak her çizimde sıfırlanır.
- *  State'te tutarsak boşuna yeniden çizim olur.
+ *    Duvardaki pano            → state         değişince herkes dönüp bakar (ekran yenilenir)
+ *    Cebindeki not kâğıdı      → useRef        değişir ama kimse fark etmez
+ *    Hesabı bitmiş dosya       → useMemo       rakamlar değişmediyse yeniden hesaplanmaz
+ *    Bürodaki hazır form       → custom hook   her müşteri için baştan yazılmaz
  *
- *  ÇÖZÜM: useRef
+ * ═══════════════════════════════════════════════════════════════════
+ *  1) useRef: HATIRLA AMA EKRANI YENİDEN ÇİZME
+ * ═══════════════════════════════════════════════════════════════════
+ *  Zamanlayıcı numarası gibi bazı bilgiler ekranda görünmez, sadece hatırlanması gerekir.
+ *    let     → her çizimde sıfırlanır                      ✗
+ *    state   → hatırlar ama ekranı boşuna yeniden çizdirir ✗
+ *    ref     → hatırlar, çizim olmaz                       ✓
+ *
  *    const kutu = useRef(null);
- *    kutu.current            → içindeki değer. Okunur, yazılır.
- *    kutu.current = 5        → değişir AMA yeniden çizim OLMAZ.
- *    <input ref={kutu} />    → React, input'un DOM elemanını kutu.current'a koyar.
+ *    kutu.current = 5;       → değer ".current" içinde durur
+ *    <input ref={kutu} />    → React, sayfadaki gerçek input'u kutu.current'a koyar
  *
  * ═══════════════════════════════════════════════════════════════════
- *  PROBLEM 2: "AĞIR HESABI HER ÇİZİMDE TEKRAR YAPMA"
+ *  2) useMemo: AYNI HESABI TEKRAR YAPMA
  * ═══════════════════════════════════════════════════════════════════
- *  Component her çizimde baştan çalışır. İçinde 20.000 elemanlı bir listeyi filtreleyen
- *  ağır bir hesap varsa, alakasız bir state (ör. tema rengi) değişse bile hesap tekrar yapılır.
+ *  Component her çizimde baştan çalışır, içindeki ağır hesap da. Alakasız bir şey
+ *  (ör. tema rengi) değişse bile! useMemo sonucu saklar:
  *
- *  ÇÖZÜM: useMemo
  *    const sonuc = useMemo(() => agirHesap(liste, arama), [liste, arama]);
- *  "Sadece liste veya arama değişirse yeniden hesapla, yoksa bir önceki sonucu ver."
- *  DİKKAT: Her şeyi useMemo'ya sarmayın. Sadece gerçekten yavaş olan hesaplarda kullanın.
+ *    → "liste veya arama değişirse hesapla, yoksa dosyadaki sonucu ver"
+ *
+ *  Her şeyi useMemo'ya sarmayın; 2 + 2 için dosya açılmaz. Sadece gerçekten yavaş hesaplarda kullanın.
  *
  * ═══════════════════════════════════════════════════════════════════
- *  PROBLEM 3: AYNI KODU HER COMPONENT'TE TEKRAR YAZMAK
+ *  3) CUSTOM HOOK: ORTAK KODU BİR KEZ YAZ
  * ═══════════════════════════════════════════════════════════════════
- *  Proje 8'de veri çekmek için "3 state + 1 useEffect" kalıbını öğrendik. 10 farklı sayfa
- *  veri çekiyorsa bu kalıbı 10 kez kopyalarız. Kopyalanan kod = 10 yerde düzeltilecek hata.
- *
- *  ÇÖZÜM: Custom Hook (kendi hook'umuz)
- *    • Adı "use" ile başlayan normal bir fonksiyondur: useFetch, useLocalStorage...
- *    • İçinde useState, useEffect gibi hook'ları kullanabilir.
- *    • hooks/ klasörüne bakın: useLocalStorage.js ve useFetch.js
+ *  Proje 8'deki "3 state + 1 useEffect" kalıbını 10 sayfada kopyalarsak, bir hatayı 10 yerde düzeltiriz.
+ *  Bunun yerine adı "use" ile başlayan bir fonksiyona koyarız: hooks/ klasörüne bakın.
  *
  * C# BENZETMESİ
- *   useRef        ≈ sınıfın private alanı (field): değeri kalır ama ekranı tetiklemez
- *   useMemo       ≈ Lazy<T> / önbellek (cache)
- *   Custom hook   ≈ ortak kodu bir yardımcı (helper) metoda / servise çıkarmak
+ *   useRef ≈ private alan (field) · useMemo ≈ Lazy<T> / önbellek · custom hook ≈ helper metot / servis
  *
- * HOOK KURALLARI (unutulursa garip hatalar çıkar)
- *   1. Hook'lar sadece component'in veya başka bir hook'un EN ÜST seviyesinde çağrılır.
- *      if içinde, döngü içinde, normal bir fonksiyon içinde ÇAĞRILMAZ.
- *   2. Kendi hook'unuzun adı mutlaka "use" ile başlamalı.
+ * HOOK KURALLARI
+ *   1. Hook'lar component'in (veya başka bir hook'un) EN ÜST seviyesinde çağrılır;
+ *      if, döngü veya iç fonksiyon içinde ÇAĞRILMAZ. React onları sırasıyla tanır (Proje 4).
+ *   2. Kendi hook'unuzun adı mutlaka "use" ile başlamalı. ESLint 1. kuralı bu isme bakarak denetler.
  */
 
 import OdakKutusu from "./components/OdakKutusu.jsx";

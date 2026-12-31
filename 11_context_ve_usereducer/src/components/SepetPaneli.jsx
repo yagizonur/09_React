@@ -1,9 +1,13 @@
 /**
  * SepetPaneli — Sepet içeriği ve işlemler
  *
- * Butonlar sadece "ne olduğunu" söylüyor: artir(id), azalt(id), sil(id).
- * "Adet 0 olursa sepetten çıkar" gibi KURALLAR burada değil, sepetReducer.js'te.
- * Yarın kural değişirse sadece reducer'ı düzeltiriz; bu dosyaya dokunmayız.
+ * GERÇEK HAYATTAN
+ *   Müşteri "hesabımdan 100 TL çekmek istiyorum" der. Bakiye yeter mi, limit aşıldı mı,
+ *   bunlara memur karar verir. Kural değişirse müşteriye bir şey öğretmek gerekmez.
+ *
+ * KODDA
+ *   Butonlar sadece ne istendiğini söyler: artir(id), azalt(id), sil(id).
+ *   "Adet 0 olursa sepetten çıkar" kuralı burada değil, sepetReducer.js'te durur.
  */
 
 import { useSepet } from "../context/SepetContext.jsx";

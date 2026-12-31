@@ -2,11 +2,17 @@
  * ALIŞTIRMA: Sepete kupon kodu desteği ekleyin. "INDIRIM10" %10, "OGRENCI20" %20 indirim yapsın.
  *            Geçersiz kodda kupon kaldırılsın.
  *
- * ÇÖZÜM — sadece 3 yere dokunduk:
- *   1) sepetReducer.js   → state'e "kupon" alanı ve case "KUPON" eklendi
+ * GERÇEK HAYATTAN
+ *   Banka yeni bir işlem türü çıkardı. Müşterilere kural öğretilmez; memura yeni kural,
+ *   gişeye yeni fiş eklenir, yeter.
+ *
+ * KODDA
+ *   1) sepetReducer.js   → yeni kural: case "KUPON" (state'e "kupon" alanı eklendi)
  *   2) sepetReducer.js   → sepetOzeti() indirimi hesaplıyor
- *   3) SepetContext.jsx  → kuponUygula(kod) fonksiyonu yayınlandı
- * SepetPaneli ve UstBar hiç değişmeden yeni toplamı gösterdi. Reducer + Context'in gücü bu.
+ *   3) SepetContext.jsx  → yeni fiş: kuponUygula(kod)
+ *
+ * Herkes "toplam"ı context'ten okuduğu için indirimli tutar her yerde kendiliğinden göründü.
+ * (SepetPaneli'ne sadece kupon rozeti eklendi.)
  */
 
 import { useState } from "react";
@@ -15,6 +21,7 @@ import { useSepet } from "../context/SepetContext.jsx";
 function KuponFormu() {
     const { kupon, kuponUygula } = useSepet();
     const [kod, setKod] = useState("");
+    // Form hiç gönderilmeden "Geçersiz kupon" yazmasın diye denenip denenmediğini tutuyoruz.
     const [denendi, setDenendi] = useState(false);
 
     function handleSubmit(e) {

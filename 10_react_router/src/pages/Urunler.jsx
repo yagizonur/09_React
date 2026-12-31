@@ -1,13 +1,19 @@
 /**
  * Urunler — useSearchParams ile filtreyi ADRESTE tutmak
  *
- * Proje 6'da filtreyi useState ile tutmuştuk. Sorunu: sayfayı yenileyince veya adresi
- * birine gönderince filtre kaybolur. Filtreyi adreste tutarsak:
- *   /urunler?kategori=telefon  → yenilense de, paylaşılsa da aynı liste görünür.
+ * GERÇEK HAYATTAN
+ *   Arkadaşına "Ürünler odasındayım" dersen odaya gelir ama nereye bakacağını bilmez.
+ *   "Ürünler odası, telefon rafı" dersen tam baktığın yere gelir. Raf bilgisi adreste olmalı.
  *
- *   const [params, setParams] = useSearchParams();
- *   params.get("kategori")              → "telefon" veya null
- *   setParams({ kategori: "ev" })       → adres /urunler?kategori=ev olur
+ * KODDA
+ *   Proje 6'da seçili kategoriyi useState'te tutmuştuk; sayfa yenilenince veya adres paylaşılınca
+ *   kayboluyordu. Şimdi adreste duruyor: /urunler?kategori=telefon
+ *
+ *   Kullanımı useState'e benzer:
+ *     const [params, setParams] = useSearchParams();
+ *     params.get("kategori")         → "telefon" (adreste yoksa null)
+ *     setParams({ kategori: "ev" })  → adres /urunler?kategori=ev olur, yeniden çizilir
+ *     setParams({})                  → adres /urunler olur, filtre kalkar
  */
 
 import { Link, useSearchParams } from "react-router";
@@ -36,7 +42,7 @@ function Urunler() {
                     <div key={u.id} className="kart">
                         <h3>{u.ad}</h3>
                         <p className="soluk">{tl(u.fiyat)}</p>
-                        {/* Şablon metin ile dinamik adres üretiyoruz */}
+                        {/* Her ürünün kendi adresi: /urunler/1, /urunler/2 ... */}
                         <Link to={`/urunler/${u.id}`}>Detay →</Link>
                     </div>
                 ))}

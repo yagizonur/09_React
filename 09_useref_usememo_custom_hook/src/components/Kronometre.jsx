@@ -1,14 +1,18 @@
 /**
  * Kronometre — useRef ile "ekranda görünmeyen" bir değeri saklamak
  *
- * setInterval bir numara döndürür. Durdurmak için clearInterval(numara) gerekir.
- * Bu numarayı nerede tutalım?
+ * GERÇEK HAYATTAN
+ *   Büroda bir sayaç çalıştırıp fişini aldın. Fişteki numara olmadan sayacı durduramazsın.
+ *     Geçen süre     → duvardaki panoda, herkes görür   → state
+ *     Fiş numarası   → cebinde, sadece sana lazım       → ref
  *
- *   let id = setInterval(...)     ✗ Her çizimde "let id" baştan oluşur, numara kaybolur.
- *   useState ile                  ✗ Çalışır ama numara ekranda gösterilmiyor; boşuna yeniden çizim.
- *   useRef ile                    ✓ Çizimler arasında kalır, değişince yeniden çizim olmaz.
+ * KODDA
+ *   setInterval(fonksiyon, 1000) fonksiyonu her saniye çalıştırır ve bir NUMARA verir.
+ *   Durdurmak için: clearInterval(numara). Numarayı nerede tutalım?
+ *     let       ✗ her çizimde sıfırlanır, fiş kaybolur
+ *     useState  ✗ çalışır ama ekranda görünmeyen bir şey için boşuna çizim yapar
+ *     useRef    ✓ çizimler arasında kalır, çizim yaptırmaz
  *
- * Geçen süre ise EKRANDA görünüyor → o yüzden state.
  * KURAL: Ekranda görünüyorsa state, sadece hatırlanacaksa ref.
  */
 
@@ -36,11 +40,13 @@ function Kronometre() {
         setSaniye(0);
     }
 
-    // Component ekrandan kalkarsa zamanlayıcı arka planda çalışmaya devam etmesin (temizlik).
+    // TEMİZLİK: useEffect'in içinden döndürülen fonksiyonu React, component ekrandan kalkarken çalıştırır.
+    // Bunu yazmazsak kronometre ekranda olmasa bile zamanlayıcı arka planda saymaya devam eder.
     useEffect(() => {
         return () => clearInterval(zamanlayiciRef.current);
     }, []);
 
+    // 75 saniye → dk = "01", sn = "15".  padStart(2, "0"): tek haneliyse başına 0 koyar.
     const dk = String(Math.floor(saniye / 60)).padStart(2, "0");
     const sn = String(saniye % 60).padStart(2, "0");
 

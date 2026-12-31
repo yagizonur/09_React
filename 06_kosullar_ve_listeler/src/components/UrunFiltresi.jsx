@@ -2,14 +2,16 @@
  * ALIŞTIRMA ÇÖZÜMÜ: Kategoriye göre ürün filtresi
  * Görev: Ürünleri kart olarak listele, kategori butonlarıyla filtrele, sonuç yoksa mesaj göster.
  *
- * ÇÖZÜMÜN MANTIĞI
- *   1) State'te tek bilgi: hangi kategori seçili? ("Tümü" ile başlar)
- *   2) Gösterilecek ürünler her çizimde bu seçime göre HESAPLANIR (state değil).
- *   3) Kategori butonları elle tek tek yazılmaz; kategoriler dizisinden map ile üretilir.
- *   4) Seçili buton, koşullu className ile vurgulanır.
- *   5) Liste boşsa ternary ile mesaj, doluysa kartlar gösterilir.
+ * GERÇEK HAYATTAN
+ *   Görevliye "montlar", "şapkalar" veya "hepsi" dersin. O sadece ne istediğini aklında tutar,
+ *   askılara bakıp uygun olanları gösterir. Hiç şapka yoksa "yok" der, boş boş bakmaz.
  *
- * Bu çözümde projenin bütün konuları var: map, key, ternary, koşullu className, filter.
+ * KODDA
+ *   1) State'te tek bilgi: secili (hangi kategori istendi?)
+ *   2) Gösterilecek ürünler her çizimde filter ile HESAPLANIR.
+ *   3) Kategori butonları tek tek yazılmaz, diziden map ile üretilir.
+ *   4) Seçili buton koşullu className ile vurgulanır.
+ *   5) Liste boşsa "Ürün bulunamadı", doluysa kartlar (ternary).
  */
 
 import { useState } from "react";
@@ -27,7 +29,7 @@ const kategoriler = ["Tümü", "Kırtasiye", "Elektronik", "Giyim"];
 function UrunFiltresi() {
     const [secili, setSecili] = useState("Tümü");
 
-    // Hesaplanan değer: seçili kategoriye göre filtrelenmiş liste. Seçili yoksa tümünü göster
+    // Hesaplanan değer: "Tümü" seçiliyse bütün ürünler, değilse sadece o kategorinin ürünleri
     const gosterilecek = secili === "Tümü" ? urunler : urunler.filter(u => u.kategori === secili);
 
     return (
@@ -39,7 +41,7 @@ function UrunFiltresi() {
                 <button
                     key={k}
                     onClick={() => setSecili(k)}
-                    // Koşulu className: secili butona "secili" sınıfı(index.css'te vurgulu görünüm)
+                    // Koşullu className: seçili butona "secili" sınıfı verilir, index.css onu vurgular
                     className={k === secili ? "secili" : ""}
                 >
                     {k}

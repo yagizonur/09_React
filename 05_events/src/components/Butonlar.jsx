@@ -1,22 +1,20 @@
 /**
  * Butonlar — onClick'in iki kullanımı
  *
- *  1) PARAMETRESİZ: fonksiyonun adını ver.
- *       onClick={selamVer}
+ * GERÇEK HAYATTAN
+ *   Tek dairelik evin zili: basılınca çalar, başka bilgi gerekmez.        → parametresiz
+ *   Apartman zili: her düğme başka daireyi çalar, "hangisi?" bilgisi var.  → parametreli
  *
- *  2) PARAMETRELİ: arrow function ile sar.
- *       onClick={() => sec("Pizza")}
+ * KODDA
+ *   1) Parametresiz: onClick={selamVer}
+ *   2) Parametreli:  onClick={() => sec("Pizza")}
  *
- * NEDEN İKİNCİSİNDE SARMAK ZORUNDAYIZ?
- *   onClick bir FONKSİYON bekler. sec("Pizza") yazarsan fonksiyonu ÇAĞIRMIŞ olursun
- *   ve onClick'e fonksiyon değil, çağrının sonucu (burada undefined) gider.
- *   Üstelik çağrı sayfa çizilirken hemen yapılır, tıklamayı beklemez.
+ * NEDEN İKİNCİSİNDE () => VAR?
+ *   sec("Pizza") yazarsan zili takarken çalmış olursun: sayfa çizilirken hemen çalışır.
+ *   () => sec("Pizza") ise bir talimattır: "Basılınca sec('Pizza') çalıştır."
  *
- *   () => sec("Pizza") ise yeni, küçük bir fonksiyondur. React onu saklar ve
- *   tıklandığında çalıştırır; o da içeride sec("Pizza")'yı çağırır.
- *
- * Bu component ayrıca olay + state birlikteliğini gösteriyor:
- *   tıklama → setSecim(...) → yeniden çizim → ekranda yeni seçim
+ * SONRA NE OLUR?
+ *   tıklama → setSecim("Pizza") → yeniden çizim → ekranda "Seçimin: Pizza"
  */
 
 import { useState} from "react";
@@ -39,7 +37,7 @@ function Butonlar(){
             {/* 1) Parametre yok -> sadece adı(parantez YOK) */}
             <button onClick={selamVer}>Selam Ver</button>
 
-                {/* 2) Parametre var -> arrow functin ile sar */}
+                {/* 2) Parametre var -> arrow function ile sar */}
             <button onClick={() => sec("Pizza")}>🍕 Pizza</button>
             <button onClick={() =>sec("Makarna")}>🍝 Makarna</button>
 

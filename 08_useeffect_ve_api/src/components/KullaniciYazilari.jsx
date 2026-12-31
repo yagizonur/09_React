@@ -2,21 +2,23 @@
  * ALIŞTIRMA ÇÖZÜMÜ: Seçilen kullanıcının yazıları
  * Görev: Bir kullanıcıya tıklanınca o kişinin yazıları gelsin.
  *
- * ÇÖZÜMÜN MANTIĞI
- *   1) Hangi kullanıcının seçili olduğunu state'te tut: seciliId (başta null = kimse)
- *   2) Butona tıklanınca sadece seciliId'yi değiştir. Veri çekmeyi butonda YAPMA.
- *   3) Veri çekme işini useEffect'e bırak ve bağımlılık dizisine [seciliId] yaz.
- *      Böylece seciliId her değiştiğinde effect kendiliğinden yeniden çalışır ve
- *      yeni kullanıcının yazılarını çeker.
+ * GERÇEK HAYATTAN
+ *   Sen sadece menüden seçersin; mutfağa gidip pişirmezsin. Seçimin değişince
+ *   mutfağa haber vermek garsonun işidir.
+ *     Menüden seçmek      → buton: setSeciliId(1)
+ *     Garsonun haberi     → useEffect, [seciliId]
  *
- * AKIŞ
- *   Leanne'e tıkla → setSeciliId(1) → yeniden çizim → seciliId değişti (null → 1)
- *   → useEffect çalışır → /users/1/posts isteği → yazılar gelir → setYazilar → yeniden çizim
+ * KODDA
+ *   Leanne'e tıkla → setSeciliId(1) → yeniden çizim → seciliId değişti
+ *   → useEffect çalışır → /users/1/posts isteği → yazılar gelir → ekranda görünür
  *
- *   Ervin'e tıkla → setSeciliId(2) → ... → /users/2/posts → yeni yazılar
+ * NEDEN İSTEĞİ BUTONDA ATMIYORUZ?
+ *   İleride seçimi değiştiren başka bir yol eklersen (ör. açılır liste) istek kodunu tekrar
+ *   yazman gerekirdi. Effect seçimin nasıl değiştiğine değil, değişmiş olmasına bakar.
  *
- * Bu yaklaşımın güzelliği: "seçim değişince ne olacak?" sorusunu tek bir yerde (effect) cevaplıyoruz.
- * İleride seciliId'yi değiştiren başka bir yol eklesen (örn. bir açılır liste), yine çalışır.
+ * NOT: Konu dağılmasın diye burada hata durumu yazılmadı; gerçek projede KullaniciListesi.jsx'teki
+ *   gibi try / catch / finally ekle. Hızlı tıklamalarda geç gelen eski cevap sorununu da
+ *   Proje 9'daki useFetch ile çözeceğiz.
  */
 import { useState, useEffect } from "react";
 import Yukleniyor from "./Yukleniyor.jsx"
@@ -41,7 +43,7 @@ function KullaniciYazilari(){
         
         async function yazilariGetir() {
             setYukleniyor(true);
-            // Template literal ile aderse seçili Id'yi yerleştiriyoruz: /users/1/posts, users/2/posts
+            // Seçili id'yi adresin içine yerleştiriyoruz: /users/1/posts, /users/2/posts
             const cevap = await fetch(`https://jsonplaceholder.typicode.com/users/${seciliId}/posts`);
             const veri = await cevap.json();
             setYazilar(veri);
@@ -59,7 +61,7 @@ function KullaniciYazilari(){
                     {k.ad}
                 </button>
             ))}
-            {/* Üç farklı durum için üç ayrı koşul */}
+            {/* Üç durum: henüz seçim yok / yükleniyor / yazılar geldi */}
             {seciliId === null && <p className="soluk">Bir kullanıcı seç.</p>}
             {yukleniyor && <Yukleniyor />}
 

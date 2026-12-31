@@ -1,15 +1,16 @@
-/* 
+/*
  Görev: Ad, meslek ve yaşı değişkenlerden gelen bir kartvizit component'i yazmak.
 
-ÇÖZÜMÜN MANTIĞI:
- 1) Bilgileri fonksiyonun içinde normal değişken olarak tanımla.
- 2) JSX içide { } ile ekrana yaz
- 3) Görünüm için className (ortak CSS'teki "kart" sınıfı) ve style nesnesi kullandık.
+ GERÇEK HAYATTAN
+   Üzerine isim BASILMIŞ bir Lego figürü gibi. Kaç tane takarsan tak, hepsi aynı kişidir.
 
- BİR SONRAKİ ADIM(Proje 3)
-  Bu kartvizit her zaman "Onur Yağız"'ı gösteriyor. Farklı kişiler için kullanmak istersek bilgileri dışarıdan göndermemiz gerekir.
-  Bunun yolu PROPS'tur.
+ KODDA
+   1) Bilgileri fonksiyonun içinde normal değişken olarak tanımla.
+   2) JSX içinde { } ile ekrana yaz.
+   3) Görünümü className ("kart" sınıfı) ve style nesnesiyle ver.
 
+ BİR SONRAKİ ADIM (Proje 3)
+   Farklı kişiler için ismi baskılı değil, dışarıdan yazılabilir yapmak gerekir: PROPS.
 */
 
 function Kartvizit(){
@@ -19,7 +20,7 @@ function Kartvizit(){
 
     return(
         <div className="kart" style={{maxWidth:320}}>
-         {/* { } içinde değişkenler */}
+         {/* Yukarıdaki değişkenlerin değerleri buraya yazılır */}
         <h3>{ad}</h3>
         <p className="soluk" style={{margin: 0}}>{meslek}</p>
         <p style={{margin: 0}}>{yas} yaşında</p>

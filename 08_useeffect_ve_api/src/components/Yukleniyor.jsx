@@ -1,12 +1,15 @@
 /**
  * Yukleniyor — veri beklerken gösterilen dönen animasyon
  *
- * Birden fazla component'te "Yükleniyor..." gösteriyoruz. Aynı kodu her yere yazmak yerine
- * küçük bir component yapıp her yerde <Yukleniyor /> diyoruz (Proje 2: component'e ayırma).
+ * GERÇEK HAYATTAN
+ *   "Siparişiniz hazırlanıyor" yazısı. Bunu görmeyen müşteri siparişinin unutulduğunu sanır.
+ *
+ * KODDA
+ *   Birden fazla yerde lazım olduğu için küçük bir component yaptık: <Yukleniyor /> (Proje 2).
  *
  * RESİM KULLANMAK
- *   Resim dosyası src/assets klasöründe. JavaScript'te import edince Vite bize dosyanın
- *   adresini verir; bu adresi <img src={...}> içine yazarız. GIF veya PNG de aynı şekilde kullanılır.
+ *   Resim src/assets klasöründe. import edince elimize resmin kendisi değil ADRESİ (bir metin)
+ *   gelir; bu adresi <img src={...}> içine yazarız. GIF ve PNG de aynı şekilde kullanılır.
  */
 
 import yukleniyorResmi from "../assets/yukleniyor.svg";

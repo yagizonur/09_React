@@ -2,7 +2,15 @@ using System.ComponentModel.DataAnnotations;
 
 namespace StokApi.Models;
 
-// Veritabanındaki Urunler tablosu. React'e JSON olarak gider: {id, ad, kategori, fiyat, stok}
+// GERÇEK HAYATTAN: Her ürüne takılan bilgi kartı. Kartta hangi bilgilerin olacağı ve
+// hangilerinin boş bırakılamayacağı burada yazılıdır.
+//
+// Bu sınıf iki iş görür:
+//   1) Veritabanındaki Urunler tablosunun bir satırını temsil eder.
+//   2) React'e JSON olarak gider: { id, ad, kategori, fiyat, stok }
+//      DİKKAT: C#'taki "Ad", JSON'da "ad" olur (ilk harf küçülür). React'te u.ad yazılır, u.Ad değil.
+//
+// [Required], [Range] gibi kurallar istek gelince otomatik denetlenir (UrunlerController.cs).
 public class Urun
 {
     public int Id {get; set;}

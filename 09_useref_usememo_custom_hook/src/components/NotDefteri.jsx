@@ -1,10 +1,17 @@
 /**
  * NotDefteri — useLocalStorage custom hook'unun kullanımı
  *
- * Notları ekleyin, sonra sayfayı YENİLEYİN (F5). Notlar yerinde durur.
- * F12 → Application → Local Storage → localhost: "notlar" anahtarını görebilirsiniz.
+ * GERÇEK HAYATTAN
+ *   Panodaki yazılar akşam silinir (state, sayfa yenilenince gider).
+ *   Çekmecedeki dosya ertesi gün de yerindedir (localStorage).
  *
- * Dikkat edin: Component'in içinde hiç localStorage kodu yok. Hepsi hook'un içinde.
+ * DENEYİN
+ *   Not ekleyip sayfayı YENİLEYİN (F5): notlar yerinde durur.
+ *   F12 → Application → Local Storage → localhost: "notlar" kaydını görebilirsiniz.
+ *
+ * KODDA
+ *   Bu dosyada hiç localStorage kodu yok, hepsi hook'un içinde. useState yerine
+ *   useLocalStorage yazmak, notların kalıcı olması için yeterli.
  */
 
 import { useState } from "react";

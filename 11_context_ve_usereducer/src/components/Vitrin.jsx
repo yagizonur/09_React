@@ -1,9 +1,14 @@
 /**
  * Vitrin → UrunKarti
  *
- * Vitrin sepetle ilgili HİÇBİR ŞEY bilmiyor; sadece ürünleri listeliyor.
- * UrunKarti ise useSepet() ile ekle fonksiyonunu doğrudan alıyor.
- * Prop drilling yok: Vitrin'e "onEkle" props'u vermemize gerek kalmadı.
+ * GERÇEK HAYATTAN
+ *   Sıradaki herkes fişini gişeye kendisi verir. "Benim fişimi de öne uzatır mısın?" diye
+ *   aradaki kişileri uğraştırmaz.
+ *
+ * KODDA
+ *   Vitrin (aradaki kişi) sepetle ilgili HİÇBİR ŞEY bilmez; sadece ürünleri listeler.
+ *   UrunKarti, ekle fonksiyonunu useSepet() ile kendisi alır.
+ *   Context olmasaydı: App → Vitrin → UrunKarti diye "onEkle" prop'unu elden ele taşırdık.
  */
 
 import { URUNLER, tl } from "../data/urunler.js";
@@ -11,6 +16,8 @@ import { useSepet } from "../context/SepetContext.jsx";
 
 function UrunKarti({ urun }) {
     const { ekle, kalemler } = useSepet();
+    // Bu ürün sepette varsa adedi, yoksa 0.
+    //   find bulamazsa undefined döner; ?. sayesinde hata oluşmaz, ?? 0 da "yoksa 0" der.
     const sepettekiAdet = kalemler.find((k) => k.id === urun.id)?.adet ?? 0;
 
     return (

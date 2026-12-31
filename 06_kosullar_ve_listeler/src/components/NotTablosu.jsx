@@ -1,25 +1,26 @@
 /**
  * NotTablosu — nesne dizisini tabloya çevirmek + filtre
  *
- * Bu örnek üç fikri birleştiriyor:
+ * GERÇEK HAYATTAN
+ *   "Sadece siyah montları göster" denince görevli siyah montlar için ikinci bir vestiyer kurmaz.
+ *   Aynı askılara bakar, siyah olanları gösterir. İkinci vestiyer kursaydı, alınan bir montu
+ *   ikisinden de düşmesi gerekirdi; birini unutursa kayıtlar karışırdı.
  *
- *  1) map ile her öğrenciyi bir tablo satırına (<tr>) çevirmek
- *  2) Her satırda koşula göre farklı rozet göstermek (Geçti / Kaldı)
- *  3) Bir butonla listeyi filtrelemek
+ * KODDA
+ *   State'te sadece İSTEK durur: sadeceGecenler (true/false).
+ *   Gösterilecek liste state DEĞİLDİR; her çizimde asıl listeden hesaplanır.
+ *   KURAL: Hesaplanabilen şeyi hesapla, saklama.
  *
- * ÖNEMLİ FİKİR: Filtrelenmiş liste STATE DEĞİL
- *   State'te sadece "sadece geçenler mi gösterilsin?" bilgisi (true/false) duruyor.
- *   Gösterilecek liste bu bilgiden ve öğrenci verisinden HER ÇİZİMDE yeniden hesaplanıyor.
- *
- *   Neden filtrelenmiş listeyi de state'te tutmuyoruz?
- *   Çünkü o zaman aynı bilgi iki yerde olurdu. Öğrenci verisi değişince filtrelenmiş listeyi
- *   de güncellemeyi unutursan ikisi birbirini tutmaz. Hesaplanabilen şeyi hesapla, saklama.
+ * Bu dosyada üç şey birleşiyor:
+ *   1) map: her öğrenci bir tablo satırı (<tr>) olur
+ *   2) ternary: nota göre "Geçti" veya "Kaldı" rozeti
+ *   3) filter: butona basılınca sadece geçenler
  */
 
 import { useState } from "react";
 
 // Her öğrencinin benzersiz id'si var -> key olarak bunu kullanacağız
-// Gerçek projede bu veri API'den gelir. Veya DB'den gelir.
+// Gerçek projede bu veri veritabanından, bir API aracılığıyla gelir (Proje 12).
 const ogrenciler = [
     {id: 1, ad: "Ercan", not: 85},
     {id: 2, ad: "Fatih", not: 45},
@@ -47,7 +48,7 @@ function NotTablosu(){
                 </thead>
                 <tbody>
                     {/* Her öğrenci bir <tr> satırına dönüşüyor. 
-                        key, map'in döndürdüğü EN DIŞTAKİ elemana (<tr>) yazılır
+                        key, map'in döndürdüğü EN DIŞTAKİ elemana yazılır: burada <td>'ye değil <tr>'ye.
                     */}
                     {gosterilecek.map(o => (
                     <tr key={o.id}>

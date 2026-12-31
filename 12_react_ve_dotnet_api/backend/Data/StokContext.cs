@@ -4,12 +4,15 @@ using StokApi.Models;
 
 namespace StokApi.Data;
 
+// GERÇEK HAYATTAN: Deponun kapısı ve raf planı. Veritabanına buradan girilir;
+// DbSet<Urun> Urunler, "Urunler" adlı rafı (tabloyu) temsil eder.
 public class StokContext(DbContextOptions<StokContext> options) : DbContext(options)
 {
     public DbSet<Urun> Urunler => Set<Urun>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        // Fiyat: toplam en fazla 18 basamak, bunun 2'si virgülden sonra (ör. 1450,50)
         modelBuilder.Entity<Urun>().Property(u => u.Fiyat).HasPrecision(18,2);
 
         // Örnek veri: veritabanı ilk oluşturulurken tabloya eklenir.

@@ -1,5 +1,8 @@
-// GİRİŞ NOKTASI
-// Sarmalama sırası önemli: AuthProvider içinde useNavigate kullanılacaksa BrowserRouter dışta olmalı.
+// GİRİŞ NOKTASI: uygulama buradan başlar (C#'taki Program.cs gibi).
+//
+// SARMALAMA SIRASI ÖNEMLİ: BrowserRouter > AuthProvider > App
+//   AuthProvider, useNavigate kullanıyor; useNavigate de sadece BrowserRouter'ın İÇİNDE çalışır.
+//   App ise useAuth ile kullanıcıya ulaşacağı için AuthProvider'ın içinde olmalı.
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router";

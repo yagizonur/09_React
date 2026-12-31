@@ -1,14 +1,21 @@
 /**
- * OdakKutusu — useRef ile bir DOM elemanına ulaşmak
+ * OdakKutusu — useRef ile sayfadaki bir elemana ulaşmak
  *
- * React'te normalde document.getElementById kullanmayız; ekranı React çizer.
- * Ama bazı işler sadece DOM elemanının kendisiyle yapılabilir:
- *   odaklanmak (focus), içeriği seçmek (select), kaydırmak (scrollIntoView), video oynatmak...
+ * GERÇEK HAYATTAN
+ *   Muhasebeci cebindeki kâğıda bir müşterinin dahili numarasını yazar. Bir şey gerekince
+ *   bütün binayı aramaz, doğrudan onu arar: "Kapıyı aç."
+ *     Not kâğıdı     → kutuRef
+ *     Kâğıttaki kişi → kutuRef.current (gerçek input elemanı)
+ *     Arayıp istemek → kutuRef.current.focus()
  *
- * ADIMLAR
- *   1) const kutuRef = useRef(null);        → boş bir "kutu" oluştur
- *   2) <input ref={kutuRef} />              → React, input çizilince onu kutuRef.current'a koyar
- *   3) kutuRef.current.focus();             → artık gerçek input elemanı elimizde
+ * KODDA
+ *   1) const kutuRef = useRef(null);   → boş bir not kâğıdı
+ *   2) <input ref={kutuRef} />         → React, input sayfaya gelince onu kâğıda yazar
+ *   3) kutuRef.current.focus();        → "imleci içine al"
+ *
+ * NE ZAMAN KULLANILIR?
+ *   Normalde elemanlara dokunmayız, state'i değiştiririz. Ref; odaklanmak, kaydırmak, video
+ *   oynatmak gibi sadece elemanın kendisine söylenebilen işler içindir.
  */
 
 import { useRef } from "react";

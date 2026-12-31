@@ -13,6 +13,7 @@ function Giris() {
     // Zaten giriş yapmışsa giriş sayfasını gösterme
     if (kullanici) return <Navigate to="/" replace />;
 
+    // İki input için tek fonksiyon: hangi alanın değişeceği input'un name'inden anlaşılır (Proje 12).
     function handleChange(e) {
         setForm({ ...form, [e.target.name]: e.target.value });
     }
@@ -23,6 +24,7 @@ function Giris() {
         setGonderiliyor(true);
         try {
             await giris(form.kullaniciAdi, form.sifre);
+            // Kullanıcı korumalı bir sayfadan geldiyse oraya, yoksa anasayfaya (Proje 10)
             navigate(konum.state?.geldigiYer ?? "/", { replace: true });
         } catch (err) {
             setHata(err.message); // interceptor'un hazırladığı mesaj: "Kullanıcı adı veya şifre hatalı."

@@ -1,8 +1,16 @@
 /**
- * Giris — useNavigate ile kodla yönlendirme ve "geldiği yere geri gönderme"
+ * Giris — kodla sayfa değiştirmek (useNavigate) ve kullanıcıyı geldiği yere geri göndermek
  *
- * KorumaliRota bizi buraya gönderirken state={{ geldigiYer: "/panel" }} eklemişti.
- * useLocation().state ile bu notu okuruz. Not yoksa (kullanıcı menüden geldiyse) anasayfaya göndeririz.
+ * GERÇEK HAYATTAN
+ *   Burası danışma masası. Kaydını yaptırınca görevli elindeki nota bakar:
+ *   not varsa "Panel odasına buyurun", yoksa "ana salona buyurun" der.
+ *
+ * KODDA
+ *   <Link> kullanıcı tıklayınca çalışır. Burada ise iş bitince KOD yönlendirmeli → useNavigate.
+ *
+ *     Notu okumak      → konum.state?.geldigiYer
+ *     Not yoksa        → "/" (anasayfa)
+ *     Yönlendirmek     → navigate(hedef)
  *
  * Bu projede şifre kontrolü YOK; herhangi bir isim yeterli. Gerçek giriş Proje 13'te (JWT).
  */
@@ -14,13 +22,15 @@ function Giris({ onGiris }) {
     const [ad, setAd] = useState("");
     const navigate = useNavigate();
     const konum = useLocation();
+    // ?.  → state null ise hata verme, undefined döndür
+    // ??  → soldaki null veya undefined ise sağdakini ("/") kullan
     const hedef = konum.state?.geldigiYer ?? "/";
 
     function handleSubmit(e) {
         e.preventDefault();
         if (!ad.trim()) return;
-        onGiris(ad.trim());
-        navigate(hedef, { replace: true });
+        onGiris(ad.trim()); // App'teki setKullanici çalışır: artık giriş yapılmış sayılır
+        navigate(hedef, { replace: true }); // replace: "Geri" butonu giriş sayfasına dönmesin
     }
 
     return (

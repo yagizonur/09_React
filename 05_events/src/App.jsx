@@ -2,50 +2,48 @@
  * PROJE 5 — Olaylar (events)
  *
  * ═══════════════════════════════════════════════════════════════════
- *  OLAY NEDİR?
+ *  GERÇEK HAYATTAN: KAPI ZİLİ
  * ═══════════════════════════════════════════════════════════════════
- *  Kullanıcının yaptığı her eylem bir olaydır: tıklamak, yazmak, fareyi üzerine getirmek,
- *  formu göndermek... React'te olaylara JSX üzerinden tepki verilir.
+ *  Zili takarken "basılınca çal" diye bağlarsın. Zil o an çalmaz, biri basınca çalar.
  *
- *  Düz JavaScript'te:   buton.addEventListener("click", tiklandi);
- *  React'te:            <button onClick={tiklandi}>
+ *    Zile basılması        → olay (event): tıklamak, yazmak, formu göndermek...
+ *    Zilin bağlantısı      → onClick={tiklandi}
+ *    Zil çalınca yapılan   → tiklandi fonksiyonu
+ *    Kapıda kim var?       → event nesnesi (e)
+ *
+ * ═══════════════════════════════════════════════════════════════════
+ *  EN ÖNEMLİ KURAL: FONKSİYONU VER, ÇAĞIRMA
+ * ═══════════════════════════════════════════════════════════════════
+ *    onClick={tiklandi}      ✓  zili bağladın; basılınca çalacak
+ *    onClick={tiklandi()}    ✗  zili takarken çaldın; basan yok ama ses çıktı!
+ *
+ *  Parantez "şimdi çalıştır" demektir. Yanlış yazımda fonksiyon SAYFA ÇİZİLİRKEN çalışır.
+ *  İçinde state değişiyorsa sonsuz döngü oluşur: çizim → state → çizim → state...
+ *  ("Too many re-renders" hatası)
+ *
+ *  Parametre gerekiyorsa arrow function ile sar:
+ *    onClick={() => sec("Pizza")}   → "basılınca şunu yap: sec('Pizza')"
  *
  *  Olay adları camelCase yazılır: onclick değil onClick, onchange değil onChange.
  *
  * ═══════════════════════════════════════════════════════════════════
- *  EN ÖNEMLİ KURAL: FONKSİYONUN KENDİSİNİ VER, ÇAĞIRMA
+ *  EVENT NESNESİ (e): KAPIDA KİM VAR?
  * ═══════════════════════════════════════════════════════════════════
- *    onClick={tiklandi}     ✓  "Tıklanınca bu fonksiyonu çalıştır" (fonksiyonu teslim ediyorsun)
- *    onClick={tiklandi()}   ✗  Fonksiyon SAYFA ÇİZİLİRKEN hemen çalışır, dönüş değeri onClick'e verilir.
- *                              İçinde state güncellemesi varsa: çizim → state değişir → yine çizim →
- *                              yine state değişir... "Too many re-renders" hatası.
- *
- *  Parametre gerekiyorsa fonksiyonu bir arrow function ile SAR:
- *    onClick={() => sec("Pizza")}
- *  Burada verilen şey "() => sec('Pizza')" fonksiyonudur; sec ancak tıklanınca çalışır.
- *
- * ═══════════════════════════════════════════════════════════════════
- *  EVENT NESNESİ (e)
- * ═══════════════════════════════════════════════════════════════════
- *  React her olay fonksiyonuna otomatik olarak olayla ilgili bilgiler taşıyan bir nesne gönderir:
- *    e.target          → olayı tetikleyen HTML elemanı (input, buton...)
- *    e.target.value    → input'a yazılan metin
- *    e.preventDefault()→ tarayıcının varsayılan davranışını engeller (formlarda, Proje 7)
+ *  Görüntülü zil gibi: React, fonksiyonu çağırırken olayın bilgisini de verir.
+ *    e.target            → olayın olduğu eleman (input, buton...)
+ *    e.target.value      → input'a yazılan metin
+ *    e.preventDefault()  → tarayıcının kendiliğinden yapacağı işi durdurur (Proje 7)
  *
  * ═══════════════════════════════════════════════════════════════════
  *  ALTTAN ÜSTE HABER VERMEK
  * ═══════════════════════════════════════════════════════════════════
- *  Props ile veri sadece yukarıdan aşağı gider. Peki alt component üst component'e
- *  "bana tıklandı" nasıl der? Üst component ona bir FONKSİYON gönderir (props ile),
- *  alt component de gerektiğinde o fonksiyonu çağırır. Aşağıdaki 3. örnek bunu gösteriyor.
+ *  Kapıdaki kişi içeri kendisi giremez; zile basar, kapıyı açıp açmamaya ev sahibi karar verir.
+ *  Alt component de üstün state'ini değiştiremez; üstün verdiği fonksiyonu çağırır (SilButonu.jsx).
  *
- *  Gelenek: prop adı "on" ile başlar (onSil, onEkle),
- *           üst component'teki fonksiyon adı "handle" ile başlar (handleSil, handleEkle).
+ *  Gelenek: prop adı "on" ile (onSil), üstteki fonksiyon "handle" ile başlar (handleSil).
  *
  * C# BENZETMESİ
- *   onClick={tiklandi}   ≈  button.Click += Tiklandi;
- *   e                    ≈  EventArgs     ·   e.target ≈ sender
- *   Fonksiyonu props ile göndermek ≈ event / delegate
+ *   onClick={tiklandi} ≈ button.Click += Tiklandi;    e ≈ EventArgs    e.target ≈ sender
  */
 
 import { useState } from "react";

@@ -1,40 +1,46 @@
-/* 
-  JSX VE COMPONENT 
+/*
+  JSX VE COMPONENT
 
   ==========================================================
-  JSX NEDİR ? 
+  GERÇEK HAYATTAN: LEGO
   ==========================================================
-  JavaScript dosyanın içinde HTML'e benzeyen kod yazmamızı sağlayan bir yazım şeklidir. 
-  JSX, HTML DEĞİLDİR. Tarayıcı JSX'i anlamaz; Vite onu çalıştırmadan önce düz JavaScript'e çevirir:
+  Lego'da bir ev tek parça halinde gelmez. Kapı, pencere, duvar ayrı parçalardır.
+  Aynı pencereyi evin dört yerine takabilirsin; her pencereyi baştan yapmazsın.
 
-    Yazdığın:  <h1 className="baslik">Merhaba</h1>
-    Çevrilen:  React.createElement("h1", {className:"baslik"},"Merhaba")
-  
-  Yani JSX sadece daha okunaklı bir yazımdır. Razor'daki .cshtml dosyalarının derlenip C# koduna dönüşmesine benzer.
-
-  ==========================================================
-  SÜSLÜ PARANTEZ { }
-  ==========================================================
-  JSX içinde { } arasına yazılan her şey JavaScript olarak çalışır.
-  Ama sadece DEĞER ÜRETEN İFADE yazılabilir:
-  ✓ {ad} {yas + 1} {ad.toUpperCase()} {yas >= 18 ? "Reşit" : "Değil"}
-  ✗ {if (...) {...}} {for (...) {...}} -> bunlar değer üretmez, komuttur. 
+    Lego parçası       -> component   (başlık, kart, buton...)
+    Biten ev           -> sayfa
+    Parçanın çizimi    -> JSX         (parçanın nasıl görüneceğini anlatır)
 
   ==========================================================
   COMPONENT NEDİR?
   ==========================================================
-  JSX döndüren bir JavaScript fonksiyonudur. Arayüzün bir parçasını temsil eder:
-  başlık, kart, buton, menü...Bir kez yazılır, istenildiği kadar kullanılır.
+  JSX döndüren bir JavaScript fonksiyonudur. HTML etiketi gibi kullanılır: <Selamla />
 
   İki kural:
     1) Adı BÜYÜK harfle başlar: Selamla ✓ selamla ✗
-      (React küçük harfle başlayan etiketleri HTML etiketi sanar: <div>, <p>)
-    2) JSX döndürür(veya hiçbir şey göstermeyecekse null)
+       (React küçük harfle başlayanları HTML etiketi sanar: <div>, <p>)
+    2) JSX döndürür (hiçbir şey göstermeyecekse null)
 
-    Kullanırken HTML etiketi gibi yazılır: <Selamla />
+  ==========================================================
+  JSX NEDİR?
+  ==========================================================
+  JavaScript dosyasının içinde HTML'e benzeyen kod yazmamızı sağlar. Ama HTML DEĞİLDİR;
+  tarayıcı onu anlamaz. Vite (projeyi çalıştıran araç) önce düz JavaScript'e çevirir:
+
+    Yazdığın:  <h1 className="baslik">Merhaba</h1>
+    Çevrilen:  React.createElement("h1", {className:"baslik"},"Merhaba")
+    (Güncel sürümlerde fonksiyonun adı farklıdır ama fikir aynıdır.)
+
+  ==========================================================
+  SÜSLÜ PARANTEZ { }
+  ==========================================================
+  JSX'in içinde "burada JavaScript var" demektir. İçine sadece DEĞER ÜRETEN kod yazılır.
+  Kendine sor: "Bunu bir değişkene atayabilir miyim?"
+    ✓ {ad}   {yas + 1}   {yas >= 18 ? "Reşit" : "Değil"}
+    ✗ if ve for: bunlar değer değil komuttur (çözümü Proje 6'da)
 */
 
-// Başka dosyalardaki component'leri içeri aldık. C#'taki using gibi.
+// Başka dosyalardaki component'leri içeri alıyoruz. C#'taki using gibi düşünebilirsin.
 // "./components/Baslik.jsx" -> bu dosyanın bulunduğu yerden components klasörüne git.
 import Baslik from "./components/Baslik";
 import AltBilgi from "./components/Altbilgi";
@@ -48,7 +54,12 @@ function Selamla() {
 
 
 // App: uygulamanın ana component'i. main.jsx bunu alıp sayfaya çizer.
-// Diğer bütün component'ler App'in içinde (ya da onların içinde) kullanılır -> bir ağaç yapısı oluşur.
+// App, Lego'nun taban plakasıdır: bütün parçalar onun üzerine takılır.
+//   App
+//    ├─ Baslik
+//    ├─ Selamla (3 kez)
+//    ├─ Kartvizit
+//    └─ AltBilgi
 function App() {
   // Normal JS değişkenleri. JSX içinde { } ile kullanacağız.
   const ad = "Fatih";
@@ -61,7 +72,7 @@ function App() {
       <section className="ornek">
         <h2>1. Süslü parantez ile JavaScript</h2>
         <div>
-          {/* Değişkenin değeri ekrana yazılır. */}
+          {/* { } içindeki kod çalışır, sonucu ekrana yazılır. */}
           <p>Merhaba {ad}</p>
           <p>Gelecek yıl {yas + 1} yaşında olacaksın.</p>
           <p>Durum: {yas >= 18 ? "Reşit" : "Reşit Değil"}</p>
@@ -72,20 +83,21 @@ function App() {
       <h2>2. HTML'den farklı kurallar</h2>
       <div>
         {/* 1) class yerine className yazılır.
-            Sebep: "class" JavaScript'te ayrılmış bir kelime(class tanımlamak için)
+            Sebep: "class" JavaScript'te zaten sınıf tanımlamak için kullanılan bir kelimedir.
         */}
         <p className="soluk">Bu paragrafın rengi className ile verildi</p>
 
         {/* 2) style bir NESNEDİR, metin değil.
-          Dıştaki { } -> "JavaScript başlıyor"
-          İçteki { } -> Bir JavaScript nesnesi
+          Çift süslü parantez özel bir yazım değildir, iki ayrı şey üst üste gelir:
+            Dıştaki { } -> "burada JavaScript başlıyor"
+            İçteki  { } -> bir JavaScript nesnesi
           Özellik adları camelCase yazılır: background-color -> backgroundColor
           Sayı yazılırsa "px" kabul edilir: padding: 8 -> "8px"
         */}
         <p style={{backgroundColor: "#0e7490", color: "white", padding: 8, borderRadius: 6}}>
           Bu paragrafın stili style nesnesiyle verildi.
         </p>
-          {/* Tek etiketler mutlaka kapatılır: <br/> vs gibi */}
+          {/* 3) İçine bir şey yazılmayan etiketler sonda / ile kapatılır: <input />, <br />, <img /> */}
         <input placeholder="Etiket <input/> şeklinde kapatıldı" />
       </div>
       </section>
@@ -93,7 +105,7 @@ function App() {
       <section className="ornek">
             <h2>3. Bir kez yaz, çok kez kullan</h2>
             <div>
-              {/* Aynı component üç kez kullanılıyor. Kodu bir kez yazdık, üç kopya çizildi. */}
+              {/* Aynı Lego parçasını üç yere takmak: kodu bir kez yazdık, ekrana üç kez çizildi. */}
               <Selamla/>
               <Selamla/>
               <Selamla/>
@@ -110,7 +122,7 @@ function App() {
     </div>
   );
 }
-// Bu dosyanın dışarıya verdiği şey App component'i.
-// main.jsx'teki "import App from /.App.jsx" satırı bunu alır.
-// default: dosyanın ana çıktısı; import ederken { } kullanılmaz ve istenen isim verilebilir.
+// Bu dosyanın dışarıya verdiği şey App component'idir.
+// main.jsx'teki  import App from './App.jsx'  satırı bunu alır.
+// default = "dosyanın ana çıktısı". Bu yüzden import ederken { } kullanılmaz.
 export default App;

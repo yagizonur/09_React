@@ -1,13 +1,19 @@
 /**
- * UrunDetay — useParams ile adresteki değişkeni okumak
+ * UrunDetay — useParams ile adresteki değişken kısmı okumak
  *
- * App.jsx'te rota: <Route path="urunler/:id" ... />
- * Adres /urunler/3 ise → useParams() = { id: "3" }
+ * GERÇEK HAYATTAN
+ *   Otel katındaki odaların hepsi aynı düzendedir; hangisinde olduğunu kapı numarasından anlarsın.
+ *   Burada da tek bir sayfa var, hangi ürünün gösterileceğini adresteki numara söyler.
  *
- * DİKKAT: Adresten gelen her şey METİNDİR. Sayı ile karşılaştırmadan önce Number() ile çevirin.
- *   "3" === 3  → false   (en sık yapılan hata)
+ * KODDA
+ *   App.jsx'teki rota: <Route path="urunler/:id" ... />
+ *   Adres /urunler/3 ise → useParams() bize { id: "3" } verir.
  *
- * useNavigate(-1) → tarayıcının Geri butonu ile aynı.
+ * DİKKAT: Adresten gelen her şey METİNDİR; sayıyla karşılaştırmadan önce çevirin.
+ *   "3" === 3          → false   (en sık yapılan hata)
+ *   Number("3") === 3  → true
+ *
+ * navigate(-1) → geldiğin odaya dön; tarayıcının Geri butonu ile aynıdır.
  */
 
 import { useParams, useNavigate, Link } from "react-router";
@@ -19,7 +25,7 @@ function UrunDetay() {
 
     const urun = URUNLER.find((u) => u.id === Number(id));
 
-    // Olmayan bir ürün numarası girildiyse
+    // find hiçbir şey bulamazsa undefined döner (ör. adres /urunler/999)
     if (!urun) {
         return (
             <>
@@ -37,7 +43,8 @@ function UrunDetay() {
             <p>{urun.aciklama}</p>
             <p><strong>{tl(urun.fiyat)}</strong></p>
             <button onClick={() => navigate(-1)}>← Geri</button>
-            {/* Önceki / sonraki ürüne geçiş: aynı component, farklı id */}
+            {/* Sonraki ürüne geçiş: component aynı kalır, sadece adresteki id değişir.
+                Son üründe basılırsa olmayan bir id'ye gidilir ve "Ürün bulunamadı" görünür. */}
             <button onClick={() => navigate(`/urunler/${urun.id + 1}`)}>Sonraki ürün →</button>
         </>
     );

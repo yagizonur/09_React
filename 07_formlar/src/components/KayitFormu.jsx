@@ -1,30 +1,28 @@
 /**
  * KayitFormu — form gönderme + gönderilen kayıtları listede göstermek
  *
- * Bu component'te 3 state var:
- *   ad, email  → formdaki alanların anlık değeri (controlled input)
- *   kayitlar   → gönderilmiş kayıtların listesi
+ * GERÇEK HAYATTAN
+ *   Garsonun defterinde iki bölüm var: şu an yazılan sipariş ve mutfağa verilmiş siparişler.
+ *   Sipariş tamamlanınca alttaki listeye geçer, üstteki sayfa yeni müşteri için boşalır.
+ *     Yazılan sipariş       → ad, email
+ *     Verilmiş siparişler   → kayitlar
+ *     Boş sipariş verilmez  → gecerli değilse buton tıklanamaz
  *
- * FORM GÖNDERİLİNCE NE OLUYOR? (handleSubmit)
- *   1) e.preventDefault()          → sayfa yenilenmesin
- *   2) Yeni kaydı listeye ekle     → [...kayitlar, yeniKayit]  (diziyi KOPYALA, Proje 3)
- *   3) Alanları temizle            → setAd(""), setEmail("")
- *   → Component yeniden çizilir: liste bir satır uzar, input'lar boşalır.
+ * KODDA (handleSubmit)
+ *   1) e.preventDefault()              → sayfa yenilenmesin
+ *   2) [...kayitlar, yeniKayit]        → listeyi KOPYALA, yeni kaydı ekle (Proje 4)
+ *   3) setAd(""), setEmail("")         → alanları boşalt
  *
- * BASİT DOĞRULAMA
- *   "gecerli" bir state değil, her çizimde ad'dan HESAPLANIYOR.
- *   Ad boşsa buton disabled (tıklanamaz) oluyor. Kullanıcı yazmaya başladığı anda
- *   yeniden çizim olur, gecerli true olur, buton aktifleşir.
+ *   "gecerli" state değildir, her çizimde ad'dan HESAPLANIR.
  *
- * Date.now(): o anın zamanını milisaniye cinsinden bir sayı olarak verir.
- * Her kayıt farklı anda oluştuğu için basit bir benzersiz id olarak kullanılabilir
- * (listede key olarak lazım, Proje 5).
+ * Date.now(): o anı milisaniye olarak verir (ör. 1767168000000). Sipariş numarası gibi,
+ * her kayda farklı bir id vermek için kullanıyoruz (key için lazım, Proje 6).
  */
 
 import { useState } from "react";
 
 function KayitFormu(){
-    // HEr form alanı için ayrı state
+    // Her form alanı için ayrı state
     const[ad, setAd] = useState("");
     const[email, setEmail] = useState("");
     // Gönderilen kayıtların listesi(başta boş liste)
@@ -33,7 +31,8 @@ function KayitFormu(){
     function handleSubmit(e) {
         e.preventDefault(); // Sayfanın yenilenmesini engelle! (unutulursa tüm state kaybolur)
 
-        // {id:..., ad, email} kısa yazımı -> {id:..., ad: ad, email: email} ile aynı
+        // Kısa yazım: alan adı ile değişken adı aynıysa bir kez yazmak yeter.
+        // {id: ..., ad, email}  =  {id: ..., ad: ad, email: email}
         setKayitlar([...kayitlar, {id: Date.now(), ad, email}]);
 
         // Formu temizle: state boşalınca input'lar da boşalır(value={ad} sayesinde)
@@ -61,7 +60,7 @@ function KayitFormu(){
             ): (
                 <ul>
                     {kayitlar.map(k => (
-                        // E-Posta girildiyse parantez içinde göster.
+                        // E-posta girildiyse adın yanında parantez içinde göster, girilmediyse gösterme.
                         <li key={k.id}>{k.ad} {k.email && `(${k.email})`}</li>
                     ))}
                 </ul>

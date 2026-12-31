@@ -1,21 +1,22 @@
 /*
- Baslik - sayfanın üst başlığı 
+ Baslik - sayfanın üst başlığı
 
- Ayrı bir dosyada duran en basit component örneği. Bir component dosyası 3 parçadan oluşur:
+ GERÇEK HAYATTAN
+   Bu bir Lego parçası, bu dosya da onun kutusu. Her parça türünü ayrı kutuda tutarsan
+   aradığını hemen bulursun ve başka bir evde de kullanabilirsin.
 
-    1) (varsa) import satırları      -> başka dosyalardan ihtiyaç duyulanlar
-    2) function Baslik() {...}       -> JSX döndüren fonksiyon
-    3) export default Baslik;        -> "Bu dosyanın ana çıktısı component"
+ KODDA
+   Her component'i kendi dosyasına yazarız (C#'ta her class'a ayrı .cs dosyası gibi).
+   Dosya adı component adıyla aynı olur: Baslik -> Baslik.jsx
 
-App.jsx bu component'i şöyle kullanıyor:
-    import Baslik from "./components/Baslik.jsx"   -> içeri al
-    <Baslik/>                                      -> ekrana çiz
+ BİR COMPONENT DOSYASININ 3 BÖLÜMÜ
+   1) import satırları (varsa)      -> başka kutulardan alınan parçalar
+   2) function Baslik() {...}       -> parçanın kendisi
+   3) export default Baslik;        -> "bu kutudan Baslik çıkar"
 
-NEDEN AYRI DOSYA ?
-
-- Her component kendi dosyasında olursa kod düzenli kalır, aranan şey kolay bulunur,
-  aynı component başka sayfalarda da kullanılabilir. (C#'ta her class'ın ayrı .cs dosyası gibi)
-  Gelenek: dosya adı component adıyla aynıdır -> Baslik.jsx Baslik component'i 
+ App.jsx'te kullanımı:
+   import Baslik from "./components/Baslik"   -> parçayı kutudan al
+   <Baslik/>                                  -> yerine tak
 */
 
 function Baslik(){

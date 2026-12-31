@@ -2,16 +2,19 @@
  * ALIŞTIRMA ÇÖZÜMÜ: Ürün ekleme formu
  * Görev: Ad + fiyat girilen bir form. Eklenen ürünler altta listelensin, toplam fiyat gösterilsin.
  *
- * ÇÖZÜMÜN MANTIĞI
+ * GERÇEK HAYATTAN
+ *   Hesap istenince garson defterdeki fiyatları toplar. Toplamı ayrı bir yere yazıp
+ *   her üründe düzeltmesi gerekmez.
+ *   Fiyatları yazı gibi yan yana koyarsa 10 ve 40'tan "1040" çıkar; SAYI olarak toplaması gerekir.
+ *
+ * KODDA
  *   1) İki controlled input: ad ve fiyat
- *   2) Form gönderilince ürün listeye eklenir, alanlar temizlenir
- *   3) Toplam fiyat STATE DEĞİL: her çizimde listeden hesaplanır.
- *      Ürün eklenince liste değişir → yeniden çizim → toplam kendiliğinden güncellenir.
+ *   2) Gönderilince ürün listeye eklenir, alanlar temizlenir
+ *   3) Toplam STATE DEĞİL: her çizimde listeden hesaplanır
  *
  * DİKKAT: INPUT'TAN GELEN DEĞER HER ZAMAN METİNDİR
- *   type="number" olsa bile e.target.value "40" gibi bir METİN verir, 40 sayısını değil.
- *   Metinlerle toplama yaparsan birleştirme olur: "10" + "40" = "1040"
- *   Bu yüzden listeye eklerken Number(fiyat) ile sayıya çeviriyoruz.
+ *   type="number" olsa bile e.target.value "40" verir, 40 değil.
+ *     "10" + "40" = "1040"      Number("10") + Number("40") = 50
  */
 
 import { useState } from "react";
@@ -30,7 +33,7 @@ function UrunEkle(){
     }
 
     // Toplam state değil, listeden hesaplanıyor.
-    // (İleride aynı işi tek satırda yapan reduce metodunu da görebilirsiniz.)
+    // (Aynı işi tek satırda yapan reduce metodunu Proje 11'de göreceksin.)
     let toplam = 0; 
     for(const u of urunler){
         toplam += u.fiyat;

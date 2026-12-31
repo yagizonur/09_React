@@ -5,7 +5,8 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react()],
   server: {
-    // "/api" ile başlayan istekler AuthApi'ye (5001) iletilir. CORS ayarı gerekmez (Proje 12).
+    // PROXY: "/api" ile başlayan istekleri Vite, AuthApi'ye (5001 portu) iletir.
+    // Tarayıcı tek bir adresle konuştuğu için CORS hatası çıkmaz (ayrıntısı Proje 12'de).
     proxy: {
       '/api': 'http://localhost:5001',
     },

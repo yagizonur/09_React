@@ -1,8 +1,13 @@
 /**
  * UstBar — Hiç props almadığı halde sepet adedini ve temayı biliyor.
  *
- * App.jsx'e bakın: <UstBar /> — tek bir props bile verilmemiş.
- * Context sayesinde ihtiyaç duyduğu veriyi kendisi "çekiyor".
+ * GERÇEK HAYATTAN
+ *   Bankada kuru öğrenmek için kimseye sormazsın, başını kaldırıp duvardaki ekrana bakarsın.
+ *
+ * KODDA
+ *   App.jsx'te <UstBar /> yazıyor, tek bir prop bile yok. İhtiyacı olanı kendisi alıyor:
+ *     useSepet()  → adet, toplam
+ *     useTema()   → koyu, temaDegistir
  */
 
 import { useSepet } from "../context/SepetContext.jsx";

@@ -2,55 +2,49 @@
  * PROJE 8 — useEffect ve API
  *
  * ═══════════════════════════════════════════════════════════════════
- *  PROBLEM: SONSUZ DÖNGÜ
+ *  GERÇEK HAYATTAN: RESTORANDA SİPARİŞ
  * ═══════════════════════════════════════════════════════════════════
- *  Sayfa açılınca internetten kullanıcı listesini çekmek istiyoruz. İlk akla gelen:
+ *  Masaya oturursun, BİR KEZ sipariş verirsin, beklersin. Üç şeyden biri olur:
+ *    yemek hazırlanıyor · yemek geldi · "maalesef kalmamış"
  *
- *    function KullaniciListesi() {
- *      const [liste, setListe] = useState([]);
- *      fetch(...).then(veri => setListe(veri));   // ✗ YANLIŞ
- *      ...
- *    }
+ *    Masaya oturmak            → component'in ekrana çizilmesi
+ *    Sipariş vermek            → fetch ile istek atmak
+ *    Mutfak                    → API (internetteki sunucu)
+ *    Siparişi ne zaman vereceğin → useEffect
  *
- *  Ne olur? Component çizilir → fetch çalışır → veri gelir → setListe → yeniden çizim
- *  → fetch YİNE çalışır → veri gelir → setListe → yeniden çizim → ... SONSUZA KADAR.
+ * ═══════════════════════════════════════════════════════════════════
+ *  PROBLEM: DURMADAN SİPARİŞ VERMEK
+ * ═══════════════════════════════════════════════════════════════════
+ *  fetch'i doğrudan component'in içine yazarsak:
+ *    çizim → fetch → veri gelir → setListe → yeniden çizim → YİNE fetch → ... sonsuza kadar
  *
- *  Sebep: component fonksiyonu her çizimde baştan çalışır (Proje 4). İçine yazılan her şey
- *  her çizimde tekrar yapılır. Bize "bunu sadece bir kez yap" diyebileceğimiz bir yer lazım.
+ *  Component her çizimde baştan çalıştığı için (Proje 4), yemek her geldiğinde aynı yemeği
+ *  tekrar sipariş etmiş oluruz. "Bunu bir kez yap" diyebileceğimiz bir yer lazım.
  *
  * ═══════════════════════════════════════════════════════════════════
  *  ÇÖZÜM: useEffect
  * ═══════════════════════════════════════════════════════════════════
- *    useEffect(() => {
- *      // yapılacak iş
- *    }, [bagimliliklar]);
+ *    useEffect(() => { ...yapılacak iş... }, [bagimliliklar]);
  *
- *  useEffect, içindeki kodu component EKRANA ÇİZİLDİKTEN SONRA çalıştırır.
- *  NE ZAMAN tekrar çalışacağını ikinci parametre (bağımlılık dizisi) belirler:
+ *  İçindeki kod, component EKRANA ÇİZİLDİKTEN SONRA çalışır. Ne zaman tekrarlanacağını dizi belirler:
+ *    []     → bir kez                    "Oturunca sipariş ver, bir daha verme."
+ *    [x]    → x her değiştiğinde de      "Masadaki kişi değişirse onun siparişini al."
+ *    (yok)  → her çizimden sonra         Nadiren gerekir, dikkatli kullan.
  *
- *    useEffect(fn, [])      → sadece ilk çizimden sonra, BİR KEZ
- *                             "Sayfa açılınca veri çek" için kullanılır.
- *    useEffect(fn, [x])     → ilk çizimden sonra ve x HER DEĞİŞTİĞİNDE
- *                             "Seçilen kullanıcı değişince onun yazılarını çek" gibi.
- *    useEffect(fn)          → her çizimden sonra (nadiren gerekir, dikkatli kullan)
- *
- *  Bu tür işlere "yan etki" (side effect) denir: React'in dışındaki dünyaya dokunan işler.
- *  API'den veri çekmek, sekme başlığını değiştirmek, zamanlayıcı kurmak, tarayıcıya kaydetmek.
+ *  Adı "yan etki"den (side effect) gelir: JSX döndürmek dışında dış dünyaya dokunan işler.
+ *  API'den veri çekmek, sekme başlığını değiştirmek, zamanlayıcı kurmak gibi.
  *
  * ═══════════════════════════════════════════════════════════════════
  *  VERİ ÇEKMENİN ÜÇ DURUMU
  * ═══════════════════════════════════════════════════════════════════
- *  İnternetten veri anında gelmez ve her zaman gelmeyebilir. Bu yüzden her zaman üç durum vardır:
- *    yükleniyor  → "Yükleniyor..." göster
- *    hata        → hata mesajı göster
- *    başarılı    → veriyi göster
- *  Her durum için bir state tutulur. KullaniciListesi.jsx bu kalıbı adım adım gösteriyor.
- *  Öğrencilere bu kalıbı ezberlet; gerçek projelerde sürekli karşılarına çıkacak.
+ *    yükleniyor  → "Yükleniyor..."      (yemek hazırlanıyor)
+ *    hata        → hata mesajı          ("maalesef kalmamış")
+ *    başarılı    → veriyi göster        (yemek geldi)
+ *  Bu kalıbı iyi öğren: gerçek projelerde sürekli karşına çıkacak. (KullaniciListesi.jsx)
  *
  * C# BENZETMESİ
  *   useEffect(fn, []) ≈ Form_Load / OnInitializedAsync
  *   fetch + await     ≈ HttpClient.GetAsync + await
- *   try / catch / finally → C#'takiyle birebir aynı
  *
  * NOTLAR
  *   • Test API'si: https://jsonplaceholder.typicode.com (ücretsiz, kayıt gerektirmez). İnternet gerekir.

@@ -1,14 +1,24 @@
-/* 
-Altbilgi - sayfanın alt kısmı
+/*
+ AltBilgi - sayfanın alt kısmı. Baslik.jsx ile aynı yapıda bir Lego parçası.
 
-Baslik.jsx ile aynı yapıda: fonksiyon -> JSX -> export
+ return'DEN SONRA PARANTEZ NE ZAMAN GEREKİR?
 
-JSX tek satıra sığıyorsa () parantezine gerek yoktur:
- return <footer>...</footer>;
-Birden fazla satır olacaksa ( ) içine alınır ki JavaScript "return"den sonra satırın bittiğini sanmasın.
+ GERÇEK HAYATTAN
+   Kargocuya "Teslim et:" deyip susarsan, eli boş gider. Paketi aynı anda uzatman gerekir.
+
+ KODDA
+   "return" satırda tek başına kalırsa JavaScript komutun bittiğini sanır ve eli boş döner:
+     return                        ✗ alttaki JSX yok sayılır
+       <footer>...</footer>;
+
+     return <footer>...</footer>;  ✓ aynı satırda
+
+     return (                      ✓ "(" işareti "devamı var" demektir
+       <footer>...</footer>
+     );
 */
 function AltBilgi(){
-    return <footer className="sonraki">Sonraki proje: 02-props</footer>
+    return <footer className="sonraki">Sonraki proje: 03_props</footer>
 }
 
 export default AltBilgi;

@@ -1,44 +1,23 @@
 /**
  * DOĞRU ÖRNEK: useState ile sayaç
  *
- * ═══════════════════════════════════════════════════════════════════
- *  useState NASIL ÇALIŞIR? — ADIM ADIM
- * ═══════════════════════════════════════════════════════════════════
+ * TABELADA                                      KODDA
+ *   1) Maç başlar. Görevli defterine 0 yazar,     İlk çizim: useState(0) → sayi = 0
+ *      tabelada 0 görünür.
+ *   2) Gol olur, görevliye haber verilir.         Butona basılır: setSayi(1)
+ *   3) Görevli defterine 1 yazar.                 React yeni değeri saklar
+ *   4) Tabela yenilenir.                          Sayac fonksiyonu BAŞTAN çalışır, sayi = 1
  *
- *  ADIM 1 — İLK ÇİZİM
- *    React, Sayac fonksiyonunu çalıştırır.
- *    useState(0) satırına gelince React der ki:
- *      "Bu component için henüz bir değer saklamadım. Başlangıç değeri 0, onu saklıyorum."
- *    ve [0, setSayi] döndürür. Ekranda 0 görünür.
+ * "FONKSİYON BAŞTAN ÇALIŞIYORSA NEDEN YİNE 0 OLMUYOR?"
+ *   useState(0) satırı tekrar çalışır ama React bu kez 0'a bakmaz; defterinde 1 yazıyordur, onu verir.
+ *   Başlangıç değeri SADECE ilk çizimde kullanılır.
  *
- *  ADIM 2 — KULLANICI BUTONA BASAR
- *    setSayi(1) çağrılır. Bu satır "sayi" değişkenini DEĞİŞTİRMEZ!
- *    Sadece React'e bir not bırakır: "Bu component'in değeri artık 1. Onu yeniden çiz."
- *
- *  ADIM 3 — YENİDEN ÇİZİM (re-render)
- *    React, Sayac fonksiyonunu BAŞTAN çalıştırır.
- *    useState(0) satırına tekrar gelinir. Ama React bu sefer 0'ı YOK SAYAR,
- *    çünkü bu component için sakladığı bir değer var: 1. [1, setSayi] döndürür.
- *    → Başlangıç değeri SADECE ilk çizimde kullanılır.
- *
- *  ADIM 4 — EKRAN GÜNCELLENİR
- *    Yeni JSX'te {sayi} artık 1. React eski ve yeni görüntüyü karşılaştırır,
- *    sayfada sadece değişen yazıyı günceller.
- *
- * ═══════════════════════════════════════════════════════════════════
- *  NEDEN NORMAL DEĞİŞKEN İŞE YARAMIYOR?
- * ═══════════════════════════════════════════════════════════════════
- *  "let sayi = 0" fonksiyonun İÇİNDE yaşar. Fonksiyon her çalıştığında sıfırdan oluşur.
- *  useState'in değeri ise fonksiyonun DIŞINDA, React'in hafızasında durur.
- *  Fonksiyon kaç kez çalışırsa çalışsın, değer kaybolmaz.
- *
- *  C# ile düşün: component fonksiyonu her çizimde baştan çalışan bir METOT gibidir.
- *  Metodun içindeki yerel değişkenler her çağrıda sıfırlanır.
- *  useState ise React'in bu component için sakladığı bir FIELD (alan) gibidir.
- * 
+ * C# İLE DÜŞÜN
+ *   let sayi = 0   → metodun içindeki yerel değişken: her çağrıda sıfırlanır
+ *   useState(0)    → sınıfın alanı (field): metot bitse de değeri durur
  */
  
-import { useState } from "react"; // useState, React'in hazır bir fonksiyonu(hook)
+import { useState } from "react"; // "use" ile başlayan hazır React fonksiyonlarına hook denir
 
 function Sayac() {
     const[sayi, setSayi] = useState(0);
@@ -50,7 +29,8 @@ function Sayac() {
 // Dizi destructuring ile bunlara istediğimiz ismi veriyoruz.
 // Gelenek: [x, setX] - örn: [isim, setIsim], [acik, setAcik]
 
-// Bu satır her çizimde çalışır, Konsolda fonksiyonun kaç kez çalıştığını görürsün
+// Bu satır her çizimde çalışır. Butona bas ve F12 → Console'da fonksiyonun yeniden çalıştığını gör.
+// (Geliştirme sırasında StrictMode yüzünden mesaj ikişer kez çıkabilir; bu normaldir.)
 console.log("Sayaç render edildi. sayi=",sayi);
 
 return(

@@ -1,29 +1,30 @@
 /**
- * KorumaliRota — giriş yapmamış kullanıcıyı içeri almayan "kapı" (MVC'deki [Authorize])
+ * KorumaliRota — giriş yapmamış kullanıcıyı içeri almayan kapı (MVC'deki [Authorize])
  *
- * App.jsx'te korunacak rotalar bunun İÇİNE yazılır:
- *   <Route element={<KorumaliRota kullanici={kullanici} />}>
- *     <Route path="panel" element={<Panel />} />
- *   </Route>
+ * GERÇEK HAYATTAN
+ *   Bazı odaların kapısında görevli durur. Kaydın varsa geçersin; yoksa danışmaya yollar ve
+ *   eline "bu kişi Panel odasına gidecekti" yazan bir not verir. Kayıt olunca doğrudan oraya gidersin.
  *
- * Giriş yapılmışsa → <Outlet /> çizilir, yani içindeki sayfa (Panel) görünür.
- * Yapılmamışsa     → <Navigate> ile /giris'e yönlendirilir.
+ * KODDA
+ *   Giriş yapılmışsa → <Outlet />: içindeki sayfa (Panel) görünür
+ *   Yapılmamışsa     → <Navigate>: kullanıcı /giris'e gider
  *
- * state={{ geldigiYer: konum.pathname }}
- *   Kullanıcının nereye gitmek istediğini giriş sayfasına not olarak iletiriz.
- *   Giriş başarılı olunca onu oraya geri göndeririz (MVC'deki ReturnUrl).
+ *   state={{ geldigiYer: konum.pathname }}
+ *     Eline verilen nottur. Giris.jsx bunu okuyup kullanıcıyı geri gönderir (MVC'deki ReturnUrl).
+ *     DİKKAT: Buradaki "state", useState ile ilgili değildir; sadece adı aynıdır.
  *
- * replace: Geçmişe yeni kayıt eklemez. Böylece "Geri" butonu kullanıcıyı tekrar
- *          korumalı sayfaya → tekrar girişe → ... döngüsüne sokmaz.
+ *   replace
+ *     Tarayıcı geçmişinde /panel'in YERİNE /giris yazılır. Yazılmasaydı "Geri" butonu kullanıcıyı
+ *     yine bu kapıya getirir, kapı da onu yine danışmaya yollardı.
  *
- * GÜVENLİK UYARISI: Bu sadece ARAYÜZDE gizlemedir. Gerçek koruma sunucuda yapılır
- * (Proje 13'te .NET tarafında [Authorize] ile göreceğiz). Tarayıcıdaki kod her zaman değiştirilebilir.
+ * GÜVENLİK UYARISI: Bu sadece EKRANDA gizlemedir. Tarayıcıdaki kodu herkes değiştirebilir.
+ * Gerçek koruma sunucuda yapılır (Proje 13'te .NET tarafındaki [Authorize]).
  */
 
 import { Navigate, Outlet, useLocation } from "react-router";
 
 function KorumaliRota({ kullanici }) {
-    const konum = useLocation();
+    const konum = useLocation(); // Şu anki adres bilgisi. konum.pathname → "/panel"
 
     if (!kullanici) {
         return <Navigate to="/giris" replace state={{ geldigiYer: konum.pathname }} />;

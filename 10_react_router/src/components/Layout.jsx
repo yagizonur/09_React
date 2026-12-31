@@ -19,9 +19,13 @@
 
 import { NavLink, Outlet, Link } from "react-router";
 
+// Dersin görünümü: SayfaNotu, açılan sayfada ne olduğunu anlatan kutu
+import SayfaNotu from "../ders/SayfaNotu.jsx";
+import "../ders/ders.css";
+
 function Layout({ kullanici, onCikis }) {
     return (
-        <div className="sayfa">
+        <div className="sayfa ders">
             <header className="sayfa-basligi">
                 <small>Proje 10</small>
                 <h1>React Router</h1>
@@ -45,6 +49,8 @@ function Layout({ kullanici, onCikis }) {
                     <Link to="/giris">Giriş yap</Link>
                 )}
             </nav>
+
+            <SayfaNotu />
 
             <main className="ornek icerik">
                 <div>

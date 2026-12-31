@@ -28,7 +28,16 @@ Kod açıklamaları daha açıklayıcı olsun, gerçek hayat örneklerine dayans
 
 - Kodun açıklamalar dışında aynı kaldığı denetlendi (bilerek düzeltilen 5 küçük hata hariç).
 - Bütün React projeleri ve iki .NET API'si derleniyor, ESLint temiz.
-- Sayfalar tarayıcıda açılıp denenmedi.
+- 02-13 sayfaları tarayıcıda açıldı, canlı anlatımlar ve ana akışlar masaüstünde denendi; telefon boyutunda taşma yok.
+
+## Sayfa görünümü
+
+02-13 aynı düzende: konu anlatımı (canlı, tıklanabilir) → "Nasıl yazılır?" → örnek kartları → "Kendini dene".
+
+- Görünüm parçaları her projenin `src/ders/` klasöründe. Dersin asıl kodu `components/`, `pages/`, `hooks/` gibi klasörlerde.
+- `Ornek`, `Yazim`, `Sorular` ve `ders.css` her derste aynıdır; birinde değişirse hepsine kopyala.
+- `sahne.css` ve canlı anlatım dosyası (ör. `SkorTabelasi.jsx`) o derse özeldir.
+- 10 ve 13'te anlatım anasayfadadır (`KonuAnlatimi.jsx`).
 
 ## Yeni açıklama yazarken
 

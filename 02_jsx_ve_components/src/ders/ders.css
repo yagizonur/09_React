@@ -1,0 +1,182 @@
+/* ════════════════════════════════════════════════════════════════
+   DERS GÖRÜNÜMÜ — konu anlatımı ve ders kartları
+   Bu dosya React konusu değildir. Renkler index.css'teki değişkenlerden gelir.
+   ════════════════════════════════════════════════════════════════ */
+
+.sayfa.ders { max-width: 980px; }
+
+/* ─── Konu anlatımı ───────────────────────────────────────────── */
+
+.konu { margin: 40px 0; }
+section.konu > h2 { font-size: 24px; margin: 0 0 8px; }
+.konu > p { max-width: 68ch; margin: 0 0 18px; font-size: 16.5px; }
+
+/* Canlı anlatım: solda resim, sağda adımlar */
+.anlatim {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 28px;
+  align-items: center;
+  padding: 24px;
+  background: var(--yuzey);
+  border: 1px solid var(--cizgi);
+  border-radius: 16px;
+}
+.sahne { text-align: center; min-width: 0; }
+.sahne-butonlar { margin-top: 14px; }
+
+/* Anlatım resimlerinde ortak kullanılan kutular */
+.ekran {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #0b1220;
+  color: #e2e8f0;
+  font-family: var(--kod);
+  font-variant-ligatures: none;
+  font-size: 13.5px;
+  text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.durak {
+  padding: 10px 14px;
+  border: 2px solid var(--cizgi);
+  border-radius: 10px;
+  background: var(--yuzey);
+  transition: border-color 0.2s, background 0.2s;
+}
+.durak small { display: block; color: var(--soluk); }
+.durak.acik { border-color: var(--vurgu); background: var(--vurgu-acik); }
+.durak.hatali { border-color: var(--hata); }
+
+.adimlar { list-style: none; counter-reset: adim; margin: 0; padding: 0; display: grid; gap: 6px; }
+.adimlar li {
+  counter-increment: adim;
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  column-gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: var(--soluk);
+  transition: background 0.2s, color 0.2s;
+}
+.adimlar li::before {
+  content: counter(adim);
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--cizgi);
+  font-weight: 700;
+  font-size: 14px;
+}
+.adimlar li span { font-size: 14.5px; }
+.adimlar li.gecti { color: var(--metin); }
+.adimlar li.gecti::before { content: "✓"; border-color: var(--vurgu); color: var(--vurgu); }
+.adimlar li.simdi { background: var(--vurgu-acik); color: var(--metin); }
+.adimlar li.simdi::before { background: var(--vurgu); border-color: var(--vurgu); color: white; }
+
+/* Kodun parçalarını açıklayan kutu (Yazim.jsx) */
+.yazim {
+  padding: 22px 24px;
+  border-radius: 16px;
+  background: #0b1220;
+  color: #e2e8f0;
+}
+/* => ve </ gibi işaretler birleşip tek sembol olmasın: öğrenci klavyede ne yazacaksa onu görsün */
+.kod-alani pre, .yazim, .yazim code, .ders-kart code { font-variant-ligatures: none; }
+
+.yazim > code { display: block; padding: 0; background: none; font-size: clamp(14px, 2.2vw, 19px); white-space: pre-wrap; }
+.yazim dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; margin: 18px 0 0; }
+.yazim dt { font-family: var(--kod); font-weight: 700; }
+.yazim dd { margin: 2px 0 0; font-size: 14.5px; color: #cbd5e1; }
+.p-1 { color: #fbbf24; }
+.p-2 { color: #5eead4; }
+.p-3 { color: #f9a8d4; }
+.p-4 { color: #93c5fd; }
+
+/* ─── Ders kartı (Ornek.jsx) ──────────────────────────────────── */
+
+.ders-kart {
+  margin: 24px 0;
+  background: var(--yuzey);
+  border: 1px solid var(--cizgi);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.ders-kart > header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 18px 24px 0;
+}
+.ders-kart > header h2 { flex: 1 1 300px; margin: 0; font-size: 19px; }
+.ders-no {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--vurgu);
+  color: white;
+  font-weight: 700;
+}
+.ders-kart > header code { color: var(--soluk); font-size: 13px; }
+
+.hayattan { margin: 10px 24px 18px; max-width: 74ch; }
+
+.ders-ikili { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--cizgi); }
+.ders-ikili > div { min-width: 0; padding: 16px 24px 20px; }
+.ders-ikili > div > h3 { margin: 0 0 10px; font-size: 14px; }
+
+.kod-alani { background: #0b1220; color: #e2e8f0; }
+.kod-alani pre {
+  margin: 0;
+  overflow-x: auto;
+  font-family: var(--kod);
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+.kod-yorum { color: #94a3b8; }
+.kod-satiri.dogru .kod-yorum { color: #86efac; }
+.kod-satiri.yanlis .kod-yorum { color: #fca5a5; }
+
+.canli-alan > ol { margin: 0 0 14px; padding-left: 20px; font-size: 14.5px; }
+.canli {
+  padding: 16px;
+  border-radius: 12px;
+  border: 2px dashed var(--vurgu-orta);
+  background: var(--vurgu-acik);
+}
+.canli.genis { margin: 0 24px 20px; overflow-x: auto; }
+.ders-ikili:has(+ .genis) { margin-bottom: 20px; border-bottom: 1px solid var(--cizgi); }
+.canli p:first-child { margin-top: 0; }
+.canli p:last-child { margin-bottom: 0; }
+
+.sonuc { margin: 0; padding: 14px 24px; border-top: 1px solid var(--cizgi); background: var(--yuzey-2); }
+
+/* Alıştırma çözümü */
+.ders-kart.cozum { border-color: var(--basari-cizgi); }
+.ders-kart.cozum .ders-no { background: var(--basari); }
+
+/* ─── Kendini dene ────────────────────────────────────────────── */
+
+.soru { border: 1px solid var(--cizgi); border-radius: 12px; background: var(--yuzey); margin: 10px 0; }
+.soru summary { padding: 14px 18px; font-weight: 600; cursor: pointer; }
+.soru summary:focus-visible { outline: 2px solid var(--vurgu); outline-offset: 2px; border-radius: 12px; }
+.soru p { margin: 0; padding: 0 18px 16px; }
+
+/* ─── Dar ekran ───────────────────────────────────────────────── */
+
+@media (max-width: 760px) {
+  .anlatim, .ders-ikili, .yazim dl { grid-template-columns: 1fr; }
+  .anlatim { padding: 16px; }
+  .ders-kart > header { padding: 16px 16px 0; }
+  .hayattan { margin: 10px 16px 16px; }
+  .canli.genis { margin: 0 16px 16px; }
+  .ders-ikili > div, .sonuc { padding-left: 16px; padding-right: 16px; }
+}

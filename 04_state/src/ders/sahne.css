@@ -1,0 +1,30 @@
+/* Bu dersin canlı anlatımı: skor tabelası (SkorTabelasi.jsx) */
+
+.tabela {
+  display: grid;
+  gap: 4px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #0b1220;
+  color: #cbd5e1;
+  overflow: hidden;
+}
+.tabela-ad { font-size: 13px; }
+.tabela-skor {
+  font-family: var(--kod);
+  font-size: 84px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #fbbf24;
+  animation: skor-gel 0.35s ease-out;
+}
+@keyframes skor-gel { from { transform: translateY(-40%); opacity: 0; } }
+
+.defter { margin: 12px 0; padding: 6px; border-radius: 8px; font-size: 14px; }
+/* Defter ile tabela farklıyken dikkat çeksin: değer değişti ama ekran henüz yenilenmedi */
+.defter.farkli { background: #fef3c7; }
+
+/* Bilgisayarında hareketi azaltmayı seçenler için */
+@media (prefers-reduced-motion: reduce) {
+  .tabela-skor { animation: none; }
+}

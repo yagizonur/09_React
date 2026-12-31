@@ -1,0 +1,17 @@
+/* Bu dersin canlı anlatımı: pano ve cepteki kâğıt (PanoVeCep.jsx) */
+
+.pano-cep {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding: 24px;
+  background: var(--yuzey);
+  border: 1px solid var(--cizgi);
+  border-radius: 16px;
+}
+.pano-cep > p { grid-column: 1 / -1; margin: 0; }
+.pano, .cep { display: grid; justify-items: center; gap: 4px; padding: 18px; border-radius: 10px; }
+.pano { background: #14532d; border: 8px solid #92400e; color: #f0fdf4; }
+.cep { background: #fef9c3; color: #422006; border: 2px dashed #ca8a04; }
+.buyuk-sayi { font-family: var(--kod); font-size: 58px; font-weight: 700; line-height: 1.2; }
+@media (max-width: 520px) { .pano-cep { padding: 14px; } .pano, .cep { padding: 12px 6px; text-align: center; } }

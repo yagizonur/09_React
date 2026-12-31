@@ -1,11 +1,15 @@
 import { NavLink, Outlet, Link } from "react-router";
 import { useAuth } from "../context/AuthContext.jsx";
 
+// Dersin görünümü: SayfaNotu, açılan sayfada ne olduğunu anlatan kutu
+import SayfaNotu from "../ders/SayfaNotu.jsx";
+import "../ders/ders.css";
+
 function Layout() {
     const { kullanici, adminMi, cikis } = useAuth();
 
     return (
-        <div className="sayfa">
+        <div className="sayfa ders">
             <header className="sayfa-basligi">
                 <small>Proje 13</small>
                 <h1>Axios ve JWT ile Giriş</h1>
@@ -28,6 +32,8 @@ function Layout() {
                     <Link to="/giris">Giriş yap</Link>
                 )}
             </nav>
+
+            <SayfaNotu />
 
             <main className="ornek icerik">
                 <div><Outlet /></div>

@@ -1,0 +1,14 @@
+/* Bu dersin canlı anlatımı: mağaza ve depo (DepoYolu.jsx) */
+
+.depo-yolu { display: grid; gap: 22px; }
+.depo-yolu .durak { position: relative; display: grid; grid-template-columns: 44px 1fr 34px; align-items: center; text-align: left; }
+.depo-yolu .durak + .durak::before {
+  content: "↕";
+  position: absolute;
+  top: -25px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: var(--soluk);
+}
+.depo-ikon, .depo-paket { font-size: 26px; line-height: 1.2; }

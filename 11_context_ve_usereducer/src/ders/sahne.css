@@ -1,0 +1,14 @@
+/* Bu dersin canlı anlatımı: banka şubesi (DuvarEkrani.jsx) */
+
+.banka { display: grid; gap: 14px; padding: 24px; background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 16px; }
+.banka > p { margin: 0; }
+.duvar { justify-self: center; font-size: 17px; border: 4px solid #475569; }
+.katlar { display: grid; gap: 8px; }
+/* Her kat bir öncekinin içinde olduğu için biraz daha içeriden başlar */
+.katlar .durak { margin-left: calc(var(--kat) * 28px); }
+.katlar .durak:not(.acik) { opacity: 0.6; }
+
+/* Koyu temada kod etiketleri */
+body.koyu .ders-kart > header code { color: var(--soluk); }
+body.koyu .yazim > code { background: none; }
+body.koyu .canli { border-color: #7c2d12; }

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { api } from "../api/istemci.js";
 import { useAuth } from "../context/AuthContext.jsx";
+import KonuAnlatimi from "../ders/KonuAnlatimi.jsx";
 
 /**
  * Deneme sayfası: üç kapıyı deneyip hangisinin açıldığını görün.
@@ -23,8 +24,8 @@ function Anasayfa() {
     }
 
     return (
-        <>
-            <h2>Anasayfa</h2>
+        // KonuAnlatimi dersin yazılarını gösterir, aşağıdaki denemeyi de 1. örneğin içine koyar (children, Proje 3).
+        <KonuAnlatimi>
             <p>
                 Test kullanıcıları: <code>admin / Admin123.</code> ve <code>ayse / Ayse123.</code>
                 <br />Şu an: {kullanici ? <strong>{kullanici.kullaniciAdi}</strong> : <em>misafir</em>}
@@ -48,7 +49,7 @@ function Anasayfa() {
                     </tbody>
                 </table>
             )}
-        </>
+        </KonuAnlatimi>
     );
 }
 

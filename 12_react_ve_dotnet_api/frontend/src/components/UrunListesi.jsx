@@ -23,6 +23,7 @@ function UrunListesi({urunler, onDuzenle, onSil}){
                     <th>Kategori</th>
                     <th>Fiyat</th>
                     <th>Stok</th>
+                    <th>İşlemler</th>
                 </tr>
             </thead>
             <tbody>

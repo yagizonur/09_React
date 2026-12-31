@@ -29,7 +29,7 @@ const kullanicilar = [
     {id: 1, ad:"Leanne"},
     {id: 2, ad:"Ervin"},
     {id: 3, ad:"Clementine"},
-    {id: 4, ad:"Partricia"},
+    {id: 4, ad:"Patricia"},
 ];
 
 function KullaniciYazilari(){

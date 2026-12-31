@@ -1,0 +1,20 @@
+/* Bu dersin canlı anlatımı: vestiyer (Vestiyer.jsx) */
+
+.vestiyer { padding: 24px; background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 16px; }
+.vestiyer > p { margin: 12px 0 0; }
+.aski {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  min-height: 150px;
+  padding: 0 12px;
+  border-top: 8px solid #78350f;
+  border-radius: 4px;
+}
+.mont { display: grid; justify-items: center; width: 100px; }
+.mont::before { content: ""; width: 3px; height: 14px; background: #94a3b8; }
+.mont-kumas { font-size: 38px; line-height: 1; padding: 10px; border-radius: 12px; }
+.mont-kumas.siyah { background: #1e293b; }
+.mont-kumas.kırmızı { background: #fca5a5; }
+.mont-kumas.mavi { background: #93c5fd; }
+.vestiyer-butonlar { margin: 14px 0; }

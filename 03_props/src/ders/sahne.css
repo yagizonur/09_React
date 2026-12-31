@@ -1,0 +1,23 @@
+/* Bu dersin canlı anlatımı: kahve bardakları (BardakYaz.jsx) */
+
+.tezgah { display: flex; justify-content: center; align-items: flex-end; gap: 18px; min-height: 200px; border-bottom: 8px solid #92400e; }
+.bardak {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 110px;
+  height: 170px;
+  color: #451a03;
+  background: linear-gradient(#78350f 0 12%, #fff7ed 12% 30%, #fdba74 30% 82%, #fff7ed 82%);
+  clip-path: polygon(0 0, 100% 0, 86% 100%, 14% 100%);
+  transition: width 0.2s, height 0.2s;
+}
+.bardak strong { font-size: 17px; }
+.bardak span { font-size: 13px; }
+.bardak.orta { width: 98px; height: 140px; }
+.bardak.küçük { width: 88px; height: 112px; }
+.bardak.küçük strong { font-size: 15px; }
+.kasiyer { margin: 0 0 8px; }
+.anlatim .ekran { margin: 12px 3px; }
+.ekran b { color: #fbbf24; }

@@ -23,7 +23,7 @@ function Baslik(){
     return(
         // <header>, <small>, <h1>, <p> küçük harfle başladığı için normal HTML etiketi olarak çizilir.
         <header className="sayfa-basligi">
-            <small>Proje 1</small>
+            <small>Proje 2</small>
             <h1>JSX ve Component</h1>
             <p>React'in iki temel taşı: JSX ile arayüz yazmak ve arayüzü parçalara bölmek.</p>
         </header>

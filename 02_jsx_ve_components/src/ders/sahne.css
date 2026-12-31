@@ -1,0 +1,33 @@
+/* Bu dersin canlı anlatımı: Lego ev (LegoEv.jsx) */
+
+.lego { min-height: 250px; display: flex; flex-direction: column; justify-content: flex-end; gap: 9px; }
+.lego-parca, .lego-taban {
+  position: relative;
+  padding: 11px;
+  border-radius: 5px;
+  color: white;
+  font-family: var(--kod);
+  font-variant-ligatures: none;
+  font-weight: 600;
+  font-size: 14px;
+}
+/* Parçaların üstündeki çıkıntılar */
+.lego-parca::before {
+  content: "";
+  position: absolute;
+  inset: -7px 22px auto;
+  height: 7px;
+  background: linear-gradient(90deg, transparent 22%, currentColor 0 78%, transparent 0) 0 0 / 44px 100% round;
+  color: inherit;
+}
+.lego-parca { animation: lego-dus 0.3s ease-out; }
+.lego-1 { background: #b91c1c; }
+.lego-2 { background: #1d4ed8; }
+.lego-3 { background: #15803d; }
+.lego-1::before { color: #b91c1c; }
+.lego-2::before { color: #1d4ed8; }
+.lego-3::before { color: #15803d; }
+.lego-taban { background: #334155; }
+.lego-taban.bos { background: none; border: 2px dashed var(--cizgi); color: var(--soluk); }
+@keyframes lego-dus { from { transform: translateY(-40px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .lego-parca { animation: none; } }

@@ -59,12 +59,20 @@ import Vitrin from "./components/Vitrin.jsx";
 import SepetPaneli from "./components/SepetPaneli.jsx";
 import KuponFormu from "./components/KuponFormu.jsx";
 
+// Konuyu ekranda anlatan parçalar (ders/ klasörü sadece sayfanın görünümü içindir)
+import DuvarEkrani from "./ders/DuvarEkrani.jsx";
+import GiseFisi from "./ders/GiseFisi.jsx";
+import Yazim from "./ders/Yazim.jsx";
+import Ornek from "./ders/Ornek.jsx";
+import Sorular from "./ders/Sorular.jsx";
+import "./ders/ders.css";
+
 function App() {
   return (
     // Provider'lar en dışta. İçlerindeki HER component context'e ulaşabilir.
     <TemaProvider>
       <SepetProvider>
-        <div className="sayfa">
+        <div className="sayfa ders">
           <header className="sayfa-basligi">
             <small>Proje 11</small>
             <h1>Context API ve useReducer</h1>
@@ -73,20 +81,122 @@ function App() {
 
           <UstBar />
 
-          <section className="ornek">
-            <h2>1. Vitrin: useContext ile sepete ekle</h2>
-            <div><Vitrin /></div>
+          <section className="konu">
+            <h2>Context: duvardaki ekran</h2>
+            <p>
+              Bankada döviz kuru kulaktan kulağa taşınmaz, duvardaki ekrana yazılır. Merak eden başını kaldırıp bakar.
+              <strong> Context</strong> bu ekrandır.
+            </p>
+            <DuvarEkrani />
           </section>
 
-          <section className="ornek">
-            <h2>2. Sepet: useReducer ile artır, azalt, sil</h2>
-            <div><SepetPaneli /></div>
+          <section className="konu">
+            <h2>useReducer: gişedeki memur</h2>
+            <p>
+              Paranı kasadan kendin almazsın; fiş verirsin, kuralları bilen memur işlemi yapar.
+              Sepeti değiştirmek isteyen component de sadece fiş verir, kuralları <strong>reducer</strong> uygular.
+            </p>
+            <GiseFisi />
           </section>
 
-          <section className="ornek cozum">
-            <h2>Alıştırma çözümü: Reducer'a kupon kodu eklemek</h2>
-            <div><KuponFormu /></div>
+          <section className="konu">
+            <h2>Nasıl yazılır?</h2>
+            <p>İkisi genellikle birlikte kullanılır:</p>
+            <Yazim
+              kod={'const [state, dispatch] = useReducer(sepetReducer, BASLANGIC);\n\n<SepetContext.Provider value={deger}>\n\nconst ctx = useContext(SepetContext);'}
+              parcalar={[
+                { ad: "dispatch", aciklama: "Fişi vermek: “şunu yap” demek." },
+                { ad: "sepetReducer", aciklama: "Memur: bütün kuralların bulunduğu fonksiyon." },
+                { ad: "Provider", aciklama: "Bilgiyi ekrana yazmak. İçindeki herkes görür." },
+                { ad: "useContext", aciklama: "Başını kaldırıp ekrana bakmak." },
+              ]}
+            />
           </section>
+
+          <Ornek
+            genis
+            no="1"
+            baslik="useContext ile sepete ekle"
+            dosya="Vitrin.jsx"
+            hayattan="Herkes fişini gişeye kendisi verir. “Benimkini de öne uzatır mısın?” diye aradakileri uğraştırmaz."
+            kod={`
+// Vitrin sepetle ilgili hiçbir şey bilmez
+<UrunKarti urun={u} />
+
+// UrunKarti ihtiyacını kendisi alır ✓
+const { ekle, kalemler } = useSepet();
+
+<button onClick={() => ekle(urun)}>
+            `}
+            dene={[
+              "Bir ürünü sepete ekle.",
+              "Yukarıdaki çubuğa bak: adet ve tutar orada da değişti.",
+              "App.jsx'te <UstBar /> satırını bul: tek bir prop bile yok.",
+            ]}
+            sonuc="Bilgiyi kullanan alır, aradaki component'ler taşımaz."
+          >
+            <Vitrin />
+          </Ornek>
+
+          <Ornek
+            genis
+            no="2"
+            baslik="useReducer ile artır, azalt, sil"
+            dosya="SepetPaneli.jsx, sepetReducer.js"
+            hayattan="“100 TL çekmek istiyorum” dersin. Bakiye yeter mi, limit aşıldı mı, buna memur karar verir."
+            kod={`
+case "AZALT":
+  return {
+    ...state,
+    kalemler: state.kalemler
+      .map(k => k.id === action.id
+        ? { ...k, adet: k.adet - 1 } : k)
+      .filter(k => k.adet > 0),
+  };  // ✓ yeni sepet, 0 olan çıkar
+
+state.kalemler.push(...)  // ✗ eskisini bozma
+            `}
+            dene={[
+              "Sepet boşsa önce 1. örnekten ürün ekle.",
+              "Bir ürünü − ile 0'a indir: satır kendiliğinden kaybolur.",
+              "Sayfayı yenile (F5): sepet localStorage'dan geri gelir.",
+            ]}
+            sonuc="Butonlar ne istendiğini söyler, nasıl yapılacağını yalnızca reducer bilir."
+          >
+            <SepetPaneli />
+          </Ornek>
+
+          <Ornek
+            cozum
+            no="✓"
+            baslik="Alıştırma çözümü: kupon kodu"
+            dosya="KuponFormu.jsx"
+            hayattan="Banka yeni bir işlem türü çıkardı. Müşterilere kural öğretilmez; memura yeni bir kural eklenir."
+            kod={`
+// reducer'a yeni bir kural eklendi
+case "KUPON": {
+  const kod = action.kod.trim().toUpperCase();
+  return {
+    ...state,
+    kupon: KUPONLAR[kod]
+      ? { kod, oran: KUPONLAR[kod] } : null,
+  };
+}
+            `}
+            dene={[
+              "Sepette ürün varken INDIRIM10 yaz: toplam her yerde birden düşer.",
+              "Kafandan bir kod yaz: “Geçersiz kupon” görünür.",
+            ]}
+            sonuc="Kurallar tek yerde olduğu için yeni özellik eklerken eski ekranlara neredeyse dokunulmadı."
+          >
+            <KuponFormu />
+          </Ornek>
+
+          <Sorular liste={[
+            { soru: "Bir bilgiyi sadece iki component kullanıyor. Context gerekir mi?", cevap: "Hayır, props yeterli. Context; kullanıcı, sepet, tema gibi birçok yerin ihtiyaç duyduğu bilgiler içindir." },
+            { soru: "“useSepet, <SepetProvider> içinde kullanılmalı” hatası ne anlatıyor?", cevap: "Component, Provider'ın dışında kalmış. Ekran sadece şubenin içinden görünür." },
+            { soru: "Reducer'ın içinde API isteği atılabilir mi?", cevap: "Atılmamalı. Reducer aynı fişe hep aynı sonucu vermeli. İstek component'te veya useEffect'te atılır." },
+          ]} />
 
           <p className="sonraki">Sonraki proje: 12_react_ve_dotnet_api</p>
         </div>

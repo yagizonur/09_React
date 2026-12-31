@@ -52,6 +52,13 @@ import YaziKutusu from "./components/YaziKutusu.jsx";
 import SilButonu from "./components/SilButonu.jsx";
 import KaranlikMod from "./components/KaranlikMod.jsx";
 
+// Konuyu ekranda anlatan parçalar (ders/ klasörü sadece sayfanın görünümü içindir)
+import ZilBagla from "./ders/ZilBagla.jsx";
+import Yazim from "./ders/Yazim.jsx";
+import Ornek from "./ders/Ornek.jsx";
+import Sorular from "./ders/Sorular.jsx";
+import "./ders/ders.css";
+
 function App() {
   // 3. örnek için: SilButonu'na basılınca bu mesaj değişecek.
   // State App'te duruyor; SilButonu sadece "bana basıldı" diye haber veriyor.
@@ -64,37 +71,137 @@ function App() {
   }
 
   return (
-    <div className="sayfa">
+    <div className="sayfa ders">
       <header className="sayfa-basligi">
         <small>Proje 5</small>
         <h1>Olaylar (events)</h1>
         <p>Tıklama ve yazma gibi kullanıcı eylemlerine tepki vermek.</p>
       </header>
 
-      <section className="ornek">
-        <h2>1. onClick ve parametre geçmek</h2>
-        <div><Butonlar /></div>
+      <section className="konu">
+        <h2>Olay nedir?</h2>
+        <p>
+          Kapı zilini takarken “basılınca çal” diye bağlarsın. Zil o an çalmaz, biri basınca çalar.
+          React'te zile basılmasına <strong>olay</strong> (event), bağlantıya da <strong>onClick</strong> denir.
+        </p>
+        <p>Zili iki şekilde de bağlayıp farkı gör. Aradaki tek fark bir çift parantez:</p>
+        <ZilBagla />
       </section>
 
-      <section className="ornek">
-        <h2>2. onChange ve event nesnesi</h2>
-        <div><YaziKutusu /></div>
+      <section className="konu">
+        <h2>Nasıl yazılır?</h2>
+        <p>Parantez “şimdi çalıştır” demektir. Bu yüzden olaylara fonksiyonun adı parantezsiz verilir.</p>
+        <Yazim
+          kod={'<button onClick={selamVer}>\n<button onClick={() => sec("Pizza")}>'}
+          parcalar={[
+            { ad: "onClick", aciklama: "Hangi olay? Tıklanınca. Yazılınca olsaydı onChange olurdu." },
+            { ad: "{selamVer}", aciklama: "Basılınca çalışacak fonksiyon. Parantez yok." },
+            { ad: '() => sec("Pizza")', aciklama: "Bilgi göndermek gerekiyorsa: “basılınca şunu yap” diye sarılır." },
+          ]}
+        />
       </section>
 
-      <section className="ornek">
-        <h2>3. Fonksiyonu props ile göndermek</h2>
-        <div>
-          {/* handleSil fonksiyonunun KENDİSİNİ gönderiyoruz (parantez yok!).
-              handleSil() yazsaydık sayfa açılır açılmaz çalışırdı. */}
-          <SilButonu onSil={handleSil} />
-          <p>{mesaj}</p>
-        </div>
-      </section>
+      <Ornek
+        no="1"
+        baslik="onClick ve bilgi göndermek"
+        dosya="Butonlar.jsx"
+        hayattan="Tek dairelik evin zilinde bilgi gerekmez. Apartman zilinde ise her düğme başka daireyi çalar: “hangisi?” bilgisi vardır."
+        kod={`
+<button onClick={selamVer}>     // ✓
+<button onClick={() => sec("Pizza")}>  // ✓
 
-      <section className="ornek cozum">
-        <h2>Alıştırma çözümü: Karanlık mod</h2>
-        <div><KaranlikMod /></div>
-      </section>
+<button onClick={sec("Pizza")}>
+// ✗ kimse basmadan, sayfa çizilirken çalışır
+        `}
+        dene={[
+          "Selam Ver'e bas: bir uyarı penceresi açılır.",
+          "Pizza ve Makarna'ya bas: aynı fonksiyon, farklı bilgi.",
+        ]}
+        sonuc="Bilgi yoksa sadece adını yaz, bilgi varsa () => ile sar."
+      >
+        <Butonlar />
+      </Ornek>
+
+      <Ornek
+        no="2"
+        baslik="onChange ve event nesnesi (e)"
+        dosya="YaziKutusu.jsx"
+        hayattan="Görüntülü zil sadece “çaldı” demez, kapıdakini de gösterir. e de ne yazıldığını getirir."
+        kod={`
+function yazildi(e) {
+  setYazi(e.target.value);
+}
+
+<input onChange={yazildi} />
+
+// e.target        → yazılan kutu
+// e.target.value  → kutudaki metin
+        `}
+        dene={[
+          "Kutuya yavaş yavaş yaz.",
+          "Her tuşta alttaki yazı ve karakter sayısı değişir.",
+        ]}
+        sonuc="onChange her tuşta çalışır, yazılan metin e.target.value içindedir."
+      >
+        <YaziKutusu />
+      </Ornek>
+
+      <Ornek
+        no="3"
+        baslik="Alttan üste haber vermek"
+        dosya="SilButonu.jsx"
+        hayattan="Zile basan kişi kapıyı açamaz, sadece “geldim” der. Kapıyı ev sahibi açar."
+        kod={`
+// App (ev sahibi): karar burada
+<SilButonu onSil={handleSil} />
+
+// SilButonu (zil): sadece haber verir
+function SilButonu({ onSil }) {
+  return <button onClick={onSil}>Sil</button>
+}
+        `}
+        dene={[
+          "Sil butonuna bas.",
+          "Mesaj App'te duruyor. Buton onu değiştirmedi, App'e haber verdi.",
+        ]}
+        sonuc="Veri props ile aşağı iner, haber fonksiyonla yukarı çıkar."
+      >
+        {/* handleSil fonksiyonunun KENDİSİNİ gönderiyoruz (parantez yok!).
+            handleSil() yazsaydık sayfa açılır açılmaz çalışırdı. */}
+        <SilButonu onSil={handleSil} />
+        <p>{mesaj}</p>
+      </Ornek>
+
+      <Ornek
+        cozum
+        no="✓"
+        baslik="Alıştırma çözümü: karanlık mod"
+        dosya="KaranlikMod.jsx"
+        hayattan="Kapının yanındaki ışık düğmesi. Tek düğmeyle duvar, masa, halı birlikte kararır."
+        kod={`
+const [karanlik, setKaranlik] = useState(false);
+
+<div style={{
+  background: karanlik ? "#0f172a" : "white",
+  color: karanlik ? "white" : "black",
+}}>
+
+<button onClick={() => setKaranlik(!karanlik)}>
+        `}
+        dene={[
+          "Butona bas: arka plan, yazı ve buton metni birlikte değişir.",
+          "Kodda kaç state olduğunu say.",
+        ]}
+        sonuc="Tek bilgi (karanlik) yeter, renkler ondan hesaplanır."
+      >
+        <KaranlikMod />
+      </Ornek>
+
+      <Sorular liste={[
+        { soru: "Sayfa açılır açılmaz bir uyarı penceresi çıkıyor, kimse butona basmadı. Neye bakarsın?", cevap: "onClick={selamVer()} yazılmış olabilir. Parantezi kaldır: onClick={selamVer}." },
+        { soru: "Input'a yazılan metni nasıl okursun?", cevap: "onChange'e verdiğin fonksiyonda e.target.value ile (2. örnek)." },
+        { soru: "SilButonu listeyi kendisi silemiyor. Ne yapmalı?", cevap: "Üstten gelen onSil fonksiyonunu çağırmalı. Silme işini listeyi tutan üst component yapar (3. örnek)." },
+      ]} />
 
       <p className="sonraki">Sonraki proje: 06_kosullar_ve_listeler</p>
     </div>

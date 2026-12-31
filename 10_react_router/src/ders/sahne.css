@@ -1,0 +1,22 @@
+/* Bu derse özel görünümler: bina planı, sayfa notu, anasayfadaki konu anlatımı */
+
+.bina { display: grid; gap: 14px; padding: 24px; background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 16px; }
+.bina > p { margin: 0; }
+.odalar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.odalar .durak { margin: 0; min-height: 84px; font-size: 15px; }
+
+.sayfa-notu {
+  margin: 20px 0;
+  padding: 14px 20px;
+  border: 1px solid var(--vurgu-orta);
+  border-radius: 12px;
+  background: var(--vurgu-acik);
+}
+.sayfa-notu p { margin: 0 0 6px; }
+.sayfa-notu p:last-child { margin: 0; }
+
+/* Anasayfada konu anlatımı var; dıştaki kart çerçevesini kaldır, ders kartları kendi çerçevesini çizsin */
+.ornek.icerik:has(.konu-anlatimi) { background: none; border: none; box-shadow: none; overflow: visible; }
+.ornek.icerik:has(.konu-anlatimi) > div { padding: 0; }
+
+@media (max-width: 520px) { .odalar { grid-template-columns: 1fr; } .odalar .durak { min-height: 0; } }

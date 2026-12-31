@@ -1,0 +1,28 @@
+/* Bu derse özel görünümler: kart okuyuculu kapılar, sayfa notu, anasayfadaki konu anlatımı */
+
+.kapilar-kutu { display: grid; gap: 14px; padding: 24px; background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 16px; }
+.ekran b { color: #fbbf24; }
+.kapilar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.kapilar .durak { text-align: center; }
+/* Açılan kapı yeşil: bu dersin vurgu rengi kırmızı olduğu için ayrıca yazıldı */
+.kapilar .durak.acik { border-color: var(--basari); background: var(--basari-acik); }
+.kapilar .durak strong { display: block; }
+.kapilar .durak small { margin-bottom: 8px; }
+.kapilar .durak p { margin: 8px 0 0; font-size: 14.5px; }
+.kapi { font-size: 34px; line-height: 1.3; }
+
+.sayfa-notu {
+  margin: 20px 0;
+  padding: 14px 20px;
+  border: 1px solid var(--vurgu-orta);
+  border-radius: 12px;
+  background: var(--vurgu-acik);
+}
+.sayfa-notu p { margin: 0 0 6px; }
+.sayfa-notu p:last-child { margin: 0; }
+
+/* Anasayfada konu anlatımı var; dıştaki kart çerçevesini kaldır, ders kartları kendi çerçevesini çizsin */
+.ornek.icerik:has(.konu-anlatimi) { background: none; border: none; box-shadow: none; overflow: visible; }
+.ornek.icerik:has(.konu-anlatimi) > div { padding: 0; }
+
+@media (max-width: 620px) { .kapilar { grid-template-columns: 1fr; } }

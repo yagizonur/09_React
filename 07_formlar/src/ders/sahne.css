@@ -1,0 +1,13 @@
+/* Bu dersin canlı anlatımı: garsonun sipariş defteri (SiparisDefteri.jsx) */
+
+.defter-sahne .durak small { margin-bottom: 6px; }
+.sahte-input {
+  display: block;
+  min-height: 40px;
+  padding: 7px 12px;
+  text-align: left;
+  border: 1px solid var(--cizgi);
+  border-radius: 8px;
+  background: white;
+}
+.defter-ok { padding: 6px; font-weight: 700; color: var(--vurgu); }

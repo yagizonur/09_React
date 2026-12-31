@@ -31,6 +31,13 @@ import Yukleniyor from "./components/Yukleniyor.jsx";
 import UrunFormu from "./components/UrunFormu.jsx";
 import UrunListesi from "./components/UrunListesi.jsx";
 
+// Konuyu ekranda anlatan parçalar (ders/ klasörü sadece sayfanın görünümü içindir)
+import DepoYolu from "./ders/DepoYolu.jsx";
+import Yazim from "./ders/Yazim.jsx";
+import Ornek from "./ders/Ornek.jsx";
+import Sorular from "./ders/Sorular.jsx";
+import "./ders/ders.css";
+
 function App() {
     const[urunler, setUrunler] = useState([]);
     const[yukleniyor, setYukleniyor] = useState(true);
@@ -89,16 +96,62 @@ function App() {
 
 
     return(
-        <div className="sayfa">
+        <div className="sayfa ders">
             <header className="sayfa-basligi">
                 <small>Proje 12</small>
                 <h1>Stok Yönetimi</h1>
                 <p>React + ASP.NET Core Web API + SQL Server ile ürün ekle, listele, güncelle ve sil</p>
             </header>
 
-            <section className="ornek">
-                <h2>{duzenlenen ? `${duzenlenen.ad}` : "Yeni ürün ekle"}</h2>
-                <div>
+            <section className="konu">
+                <h2>Bir ürün veritabanına nasıl ulaşır?</h2>
+                <p>
+                    Müşteri depoya giremez. Tezgâhtara söyler; tezgâhtar isteği kontrol eder, depoya gider ve cevapla döner.
+                    React da veritabanına <strong>asla doğrudan bağlanmaz</strong>, her şeyi Web API'den ister.
+                </p>
+                <DepoYolu />
+            </section>
+
+            <section className="konu">
+                <h2>Dört işlem, dört istek</h2>
+                <p>Adres aynı kalır, ne istendiğini isteğin türü söyler. Hepsi api.js dosyasındadır.</p>
+                <Yazim
+                    kod={'api.get("")            // listele\napi.post("", urun)     // ekle\napi.put("/5", urun)    // 5 numaralıyı güncelle\napi.delete("/5")       // 5 numaralıyı sil'}
+                    parcalar={[
+                        { ad: "get", aciklama: "“Neler var?” Sadece okur, hiçbir şeyi değiştirmez." },
+                        { ad: "post", aciklama: "“Bunu ekle.” Id'yi veritabanı verir." },
+                        { ad: "put", aciklama: "“Şunun bilgilerini değiştir.” Hangisi olduğu adreste yazar." },
+                        { ad: "delete", aciklama: "“Şunu sil.” Geri dönüşü yoktur, bu yüzden önce onay istenir." },
+                    ]}
+                />
+            </section>
+
+            <Ornek
+                genis
+                no="1"
+                baslik={duzenlenen ? `Düzenleniyor: ${duzenlenen.ad}` : "Yeni ürün ekle"}
+                dosya="UrunFormu.jsx"
+                hayattan="Yeni ürün için boş kart alınır, düzeltme için eski kart dolu haliyle açılır. Kart aynı karttır."
+                kod={`
+// dört alan tek nesnede
+const [form, setForm] = useState(
+  duzenlenen ?? BOS_FORM);
+
+// input'un name'i hangi alan olduğunu söyler
+setForm({ ...form,
+  [e.target.name]: e.target.value });
+
+// App: sunucu onaylayınca listeye ekle
+const yeni = await urunEkle(bilgi);
+setUrunler([yeni, ...urunler]);  // ✓
+                `}
+                dene={[
+                    "Bir ürün ekle: 2. örnekteki tablonun en üstünde görünür.",
+                    "Stoka -5 yaz ve Ekle'ye bas: kırmızı mesaj React'ten değil, .NET'ten gelir.",
+                    "Tablodan Düzenle'ye bas: form o ürünün bilgileriyle dolar.",
+                ]}
+                sonuc="Kuralı asıl uygulayan sunucudur. React'teki kontrol sadece kullanıcıya kolaylıktır."
+            >
                     {/* BURADAKİ key LİSTE İÇİN DEĞİL, FORMU SIFIRLAMAK İÇİN
                         UrunFormu alanları kendi state'inde tutar ve başlangıç değeri sadece İLK çizimde
                         okunur (Proje 4). key olmasaydı "Düzenle"ye basınca form eski yazılarla kalırdı.
@@ -110,11 +163,33 @@ function App() {
                     onKaydet={handleKaydet}
                     onVazgec = {() => setDuzenlenen(null)}
                     />
-                </div>
-            </section>
+            </Ornek>
 
-            <section className="ornek">
-            <h2>Ürünler ({urunler.length})</h2>
+            <Ornek
+                genis
+                no="2"
+                baslik={`Ürünler (${urunler.length})`}
+                dosya="UrunListesi.jsx"
+                hayattan="Mağaza kataloğu ürünleri gösterir ama kendisi silemez. İstediğini işaretlersin, işlemi görevli yapar."
+                kod={`
+// arama state'ten hesaplanır, istek atılmaz
+const gosterilecek = urunler.filter(...);
+
+// önce sunucudan sil, sonra ekrandan
+await urunSil(urun.id);
+setUrunler(urunler.filter(
+  u => u.id !== urun.id));       // ✓
+
+// önce ekrandan silinirse ve sunucu
+// hata verirse liste yanlış kalır  // ✗
+                `}
+                dene={[
+                    "Arama kutusuna büyük ve küçük harfle yaz: Türkçe harfler de bulunur.",
+                    "Sil'e bas, F12 → Network'te DELETE isteğini ve 204 cevabını gör.",
+                    "Web API'yi durdurup sayfayı yenile: hata mesajını gör.",
+                ]}
+                sonuc="Ekrandaki liste, sunucudaki gerçek listenin kopyasıdır. Önce sunucu onaylar, sonra kopya güncellenir."
+            >
             {/*
              <> </> (Fragment) NEDİR?
              JSX'te bir yere tek bir eleman yazılabilir. Aşağıda ise && işaretinden sonra iki eleman var:
@@ -122,7 +197,6 @@ function App() {
              <div> da koyabilirdik ama sayfaya gereksiz bir kutu eklenir, CSS düzeni bozulabilirdi.
              Fragment iki elemanı birlikte tutar ama sayfaya hiçbir etiket eklemez. 
             */}
-            <div>
                 {yukleniyor && <Yukleniyor />}
                 {hata && <p className="hata">Ürünler yüklenemedi: {hata}. Web API çalışıyor mu ?</p>}
                 {!yukleniyor && !hata && (
@@ -131,8 +205,13 @@ function App() {
                      <UrunListesi urunler = {gosterilecek} onDuzenle = {setDuzenlenen} onSil={handleSil} />
                     </>
                 )}
-            </div>
-            </section>
+            </Ornek>
+
+            <Sorular liste={[
+                { soru: "React neden SQL Server'a doğrudan bağlanmıyor?", cevap: "React kullanıcının tarayıcısında çalışır; bağlantı bilgisini herkes görür ve istediğini silebilirdi. Kuralları uygulayan API arada durur." },
+                { soru: "“Ürünler yüklenemedi” yazıyor. İlk neye bakarsın?", cevap: "Web API çalışıyor mu? backend klasöründe dotnet run yazılmış ve 5000 portunda açılmış olmalı." },
+                { soru: "Ürün ekledikten sonra listeyi baştan çekmek gerekir mi?", cevap: "Gerekmez. Sunucu eklenen ürünü geri gönderir, biz onu listenin başına koyarız (1. örnek)." },
+            ]} />
 
             <p className="sonraki">Sonraki proje: 13_axios_ve_jwt</p>
         </div>

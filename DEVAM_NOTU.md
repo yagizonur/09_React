@@ -40,4 +40,3 @@ Kod açıklamaları daha açıklayıcı olsun, gerçek hayat örneklerine dayans
 ## Kalan
 
 - [ ] Dersleri okuyup anlaşılmayan yerleri işaretlemek
-- [ ] Değişiklikleri commit etmek (bu not yazılırken edilmemişti)
